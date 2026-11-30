@@ -98,6 +98,8 @@ class Game24(Task):
     # ---------- scoring ----------
     def _process_results(self, doc, responses):
         """responses = list of model outputs for this puzzle (1 for IO/CoT, k for CoT-SC)."""
+        prefix = self.task_config["context_kwargs"].get("assistant_prefix", "")
+        responses = [prefix + r for r in responses]
         if len(responses) == 1:
             result = score_24_output(doc["puzzle"], responses[0])
             return {
@@ -125,7 +127,7 @@ class Game24(Task):
     @staticmethod
     def _vote_and_check(puzzle, outputs):
         """Majority vote over outputs, then check only the winner -> (winner, acc)."""
-        winner = majority_vote_24(outputs)
+        winner = majority_vote_24(outputs, puzzle)
         return winner, float(check_24(puzzle, winner))  # check_24 returns False for None
 
     def make_metrics(self):

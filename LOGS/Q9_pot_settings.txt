@@ -1,0 +1,46 @@
+Q9 - Policy of Thoughts (PoT) settings for Game of 24 (pot_game24.py).
+
+Model: Qwen/Qwen3-1.7B  dtype=bfloat16  backend=hf_transformers+peft
+Puzzles: first 20 puzzles of the test split (rows 900-...), native ids [900, 901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919]
+Runs: workspace/part3/qwen/pot_update (GRPO updates) and workspace/part3/qwen/pot_noupdate (--no-update ablation, same seeds)
+
+setting                              paper                            ours                                 note
+----------------------------------------------------------------------------------------------------------------------------------
+model                                Qwen3-4B                         Qwen/Qwen3-1.7B                      smallest Qwen3 used in Parts 1-2 (fits an L4 with LoRA training)
+search over thoughts                 MCTS, 20 simulations x width 3   4 rounds of plain sampling           see below
+group size G (samples per update)    3                                5                                    see below
+LoRA rank r                          8                                8                                    
+LoRA alpha / dropout / targets       -                                16 / 0.0 / ['q_proj', 'k_proj', 'v_proj', 'o_proj'] 
+learning rate                        1e-4                             0.0001                               AdamW, weight decay 0, fresh per puzzle
+GRPO epochs per update               3                                3                                    one optimizer step per epoch (grad accumulation)
+clip epsilon                         0.3                              0.3                                  
+KL coefficient beta                  0.02                             0.02                                 k3 estimator against the base model (adapter off)
+adapter lifetime                     one puzzle                       one puzzle                           fresh adapter + optimizer per puzzle, then unloaded
+
+Other settings (ours):
+  prompt: Part 1 CoT 5-shot prompt as one user message, Qwen3 thinking off, assistant prefill 'Steps:\n'
+  sampling: temperature 0.7 (every call), top_p 1.0, top_k 0 (off), max_new_tokens 768, stop ['\nInput:']
+  seeds: base seed 1234; round r of puzzle i samples with seed*1000 + i*10 + r (same in both runs)
+  reward: 1.0 correct; 0.3 + 0.2*max(0, 1-|value-24|/24) if exactly the puzzle numbers are used; 0.1 other extracted answer; 0 no answer (checker extractor, no gold answer)
+  advantage: (R - mean)/(std + 1e-4) in the group; std = 0 -> update skipped
+  loss: token-level clipped GRPO + beta*KL, mean over completion tokens of the group; grad-norm clip 1.0; micro-batch 1 + gradient checkpointing
+  stop rule: any sample with reward 1.0 -> submit the first one; else best sample of the last round
+
+Why our settings differ from the paper:
+  * Plain sampling rounds instead of MCTS: the HF backend (needed for LoRA gradients) has no vLLM
+    batching, so 20 MCTS simulations x width 3 per puzzle (plus the updates) would not fit the
+    Colab L4 budget for 20 puzzles. Plain rounds also keep the comparison clean: every round is the
+    exact Part 1 CoT sampler, so the only difference between pot_update and pot_noupdate (and CoT-SC)
+    is the test-time weight update, and round 1 is identical in both runs.
+  * G = 5 instead of 3: GRPO learns only from reward differences inside a group; with 3 samples of a
+    1.7B model the group often has all-equal rewards (std 0 -> no update). 5 samples give more
+    non-zero-variance groups and a less noisy advantage, still one batched generate call per round.
+  * Qwen3-1.7B instead of Qwen3-4B: the model used in Parts 1-2, so the numbers are comparable.
+
+KL note (paper, Appendix E.2 / Table 14): the paper lists a KL penalty beta = 0.02 and a separate
+  'fixed KL coefficient' of 0.005, described as a baseline constraint. It does not explain how the two
+  differ. Its reference model is synced every 10 steps. We used only beta = 0.02, against the base model.
+
+Run summary:
+  pot_update    acc=50.0%  acc_round1=15.0%  mean_solved_round=2.30  updates/puzzle=1.95  skipped(zero var)/puzzle=0.20
+  pot_noupdate  acc=40.0%  acc_round1=15.0%  mean_solved_round=2.00  updates/puzzle=0.00  skipped(zero var)/puzzle=0.00

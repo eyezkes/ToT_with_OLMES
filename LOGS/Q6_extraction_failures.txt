@@ -1,0 +1,16 @@
+Q6 - Answer-extraction failures per single sample (every generated output), test sets.
+truncated = no answer extracted AND the output hit max_new_tokens (the model never wrote an answer);
+true failure = no answer extracted although the output ended normally (extractor/format problem).
+
+OLMo-2-0425-1B-Instruct  game24           cot    samples=  300  truncated=   10 (  3.3%)  true_failures=   3 (  1.0%)
+OLMo-2-0425-1B-Instruct  game24           cotsc  samples= 6000  truncated=  196 (  3.3%)  true_failures=  56 (  0.9%)
+OLMo-2-0425-1B-Instruct  game24           io     samples=  300  truncated=    0 (  0.0%)  true_failures=   0 (  0.0%)
+OLMo-2-0425-1B-Instruct  mini_crosswords  cot    samples=   60  truncated=    0 (  0.0%)  true_failures=   0 (  0.0%)
+OLMo-2-0425-1B-Instruct  mini_crosswords  cotsc  samples=  600  truncated=    0 (  0.0%)  true_failures=   4 (  0.7%)
+OLMo-2-0425-1B-Instruct  mini_crosswords  io     samples=   60  truncated=    0 (  0.0%)  true_failures=   0 (  0.0%)
+Qwen3-1.7B               game24           cot    samples=  300  truncated=   22 (  7.3%)  true_failures=   0 (  0.0%)
+Qwen3-1.7B               game24           cotsc  samples= 6000  truncated=  471 (  7.8%)  true_failures=  10 (  0.2%)
+Qwen3-1.7B               game24           io     samples=  300  truncated=    0 (  0.0%)  true_failures=   0 (  0.0%)
+Qwen3-1.7B               mini_crosswords  cot    samples=   60  truncated=    1 (  1.7%)  true_failures=   0 (  0.0%)
+Qwen3-1.7B               mini_crosswords  cotsc  samples=  600  truncated=    5 (  0.8%)  true_failures=   0 (  0.0%)
+Qwen3-1.7B               mini_crosswords  io     samples=   60  truncated=    0 (  0.0%)  true_failures=   0 (  0.0%)

@@ -1,0 +1,34 @@
+Q13 - comparison with the Tree of Thoughts paper (GPT-4). All scores in %.
+Paper numbers: Tables 2-3 of arXiv 2305.10601. The authors' rerun and the note about games 0-19 are
+from the homework PDF. Our numbers: LOGS/Q5_part1_results.txt (IO, CoT, CoT-SC; mean of 3 seeds),
+LOGS/Q8_tot_results.txt (ToT; one run, seed 1234), LOGS/Q13_comparable_numbers.txt (average CoT sample).
+
+=== Game of 24 (accuracy, 100 puzzles) ===
+method                          paper         OLMo              Qwen        comparable?
+--------------------------------------------------------------------------------------------------
+IO                              7.3           1.0               6.3         yes (note 2)
+CoT, average of one sample      4.0           0.03 (2 of 6000)  8.1         yes (notes 1, 2)
+CoT-SC                          9.0 (k=100)   0.0 (k=20)        9.7 (k=20)  partly: different k
+ToT b=1, any candidate correct  45            0.0               2.0         yes
+ToT b=5, any candidate correct  74            0.0               4.0         yes
+ToT b=5, top-ranked answer      62 (rerun)    0.0               4.0         yes (rerun any-correct: 69)
+
+=== Mini Crosswords (letter / word / game, 20 games) ===
+method                          paper              OLMo              Qwen               comparable?
+--------------------------------------------------------------------------------------------------
+IO                              38.7 / 14 / 0      6.8 / 0.2 / 0     17.1 / 1.2 / 0     partly (note 3)
+CoT                             40.6 / 15.6 / 1    8.8 / 0.3 / 0     30.4 / 7.7 / 0     partly (note 3)
+ToT DFS                         78 / 60 / 20       21.6 / 6.0 / 0    33.2 / 10.0 / 0    yes
+ToT + best state (oracle)       82.4 / 67.5 / 35   20.8 / 9.5 / 0    40.2 / 20.0 / 0    partly (note 4)
+ToT - prune                     65.4 / 41.5 / 5    not run           not run            -
+ToT - backtrack                 54.6 / 20 / 5      13.6 / 4.0 / 0    30.8 / 13.0 / 0    only roughly (note 5)
+
+Notes
+1. The paper's CoT number is the average over single samples. We use the average of the CoT-SC samples
+   (3 seeds x 20 samples x 100 puzzles = 6000). The separate CoT runs give OLMo 0.0 and Qwen 8.7.
+2. Test puzzle 999 is an example in the prompts. The paper uses prompts from the same repository.
+   Scores without it: LOGS/Q13_comparable_numbers.txt.
+3. The paper's IO and CoT logs use games 0-19. We use the 20 ToT test games for every method.
+4. Our oracle picks the state with the best word score. The paper's rule may not be exactly the same.
+5. The paper's version allows overwriting and up to 20 steps. Ours does not overwrite letters. It tries one
+   candidate per state and stops at the first pruned, completed or dead-end state.

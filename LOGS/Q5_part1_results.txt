@@ -1,0 +1,41 @@
+Q5 - Part 1 results on the TEST sets: mean ± std over seeds (in %).
+Game of 24: accuracy (100 puzzles). Crosswords: letter / word / game accuracy (20 games).
+CoT-SC: majority vote; smaller k = first k samples of the k=20 (Game24) / k=10 (Crosswords) run.
+
+=== game24 ===
+--- OLMo-2-0425-1B-Instruct ---
+  IO     (seeds [7, 42, 1234]): acc=1.0 ± 0.0
+  COT    (seeds [7, 42, 1234]): acc=0.0 ± 0.0
+  COTSC  (seeds [7, 42, 1234]): acc=0.0 ± 0.0
+      k=1  : acc=0.0 ± 0.0
+      k=5  : acc=0.0 ± 0.0
+      k=10 : acc=0.0 ± 0.0
+      k=20 : acc=0.0 ± 0.0
+      any_correct (oracle / avg single sample): 0.7 ± 0.6
+--- Qwen3-1.7B ---
+  IO     (seeds [7, 42, 1234]): acc=6.3 ± 1.2
+  COT    (seeds [7, 42, 1234]): acc=8.7 ± 4.2
+  COTSC  (seeds [7, 42, 1234]): acc=9.7 ± 0.6
+      k=1  : acc=8.0 ± 4.0
+      k=5  : acc=9.0 ± 1.0
+      k=10 : acc=10.3 ± 2.1
+      k=20 : acc=9.7 ± 0.6
+      any_correct (oracle / avg single sample): 41.7 ± 3.2
+
+=== mini_crosswords ===
+--- OLMo-2-0425-1B-Instruct ---
+  IO     (seeds [7, 42, 1234]): letter=6.8 ± 1.4  word=0.2 ± 0.3  game=0.0 ± 0.0
+  COT    (seeds [7, 42, 1234]): letter=8.8 ± 0.9  word=0.3 ± 0.3  game=0.0 ± 0.0
+  COTSC  (seeds [7, 42, 1234]): letter=15.7 ± 1.1  word=0.7 ± 0.6  game=0.0 ± 0.0
+      k=1  : letter=8.9 ± 0.8  word=0.3 ± 0.3  game=0.0 ± 0.0
+      k=5  : letter=13.3 ± 1.5  word=0.8 ± 0.3  game=0.0 ± 0.0
+      k=10 : letter=15.7 ± 1.1  word=0.7 ± 0.6  game=0.0 ± 0.0
+      sample_word (oracle / avg single sample): 0.6 ± 0.2
+--- Qwen3-1.7B ---
+  IO     (seeds [7, 42, 1234]): letter=17.1 ± 1.0  word=1.2 ± 0.3  game=0.0 ± 0.0
+  COT    (seeds [7, 42, 1234]): letter=30.4 ± 2.0  word=7.7 ± 1.0  game=0.0 ± 0.0
+  COTSC  (seeds [7, 42, 1234]): letter=33.1 ± 0.5  word=8.8 ± 0.3  game=0.0 ± 0.0
+      k=1  : letter=30.6 ± 2.2  word=7.7 ± 1.0  game=0.0 ± 0.0
+      k=5  : letter=32.5 ± 0.7  word=8.7 ± 0.3  game=0.0 ± 0.0
+      k=10 : letter=33.1 ± 0.5  word=8.8 ± 0.3  game=0.0 ± 0.0
+      sample_word (oracle / avg single sample): 7.4 ± 0.3

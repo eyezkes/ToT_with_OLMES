@@ -104,6 +104,8 @@ class MiniCrosswords(Task):
     # ---------- scoring ----------
     def _process_results(self, doc, responses):
         """responses = list of model outputs for this game (1 for IO/CoT, k for CoT-SC)."""
+        prefix = self.task_config["context_kwargs"].get("assistant_prefix", "")
+        responses = [prefix + r for r in responses]
         gold = doc["gold"]
         if len(responses) == 1:
             result = score_crossword_output(responses[0], gold)

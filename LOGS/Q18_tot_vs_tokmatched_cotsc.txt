@@ -1,0 +1,27 @@
+Q18 - ToT vs CoT-SC with a token-matched k (LOGS/token_matched_k.json).
+ToT = Game24 BFS b=5 / Crosswords DFS (seed 1234); CoT-SC = mean over seeds. Tokens per instance.
+token-matched k: {"olmo": {"game24": 18, "mini_crosswords": 56}, "qwen": {"game24": 57, "mini_crosswords": 92}}
+
+=== game24 (acc%) ===
+--- OLMo-2-0425-1B-Instruct ---
+  ToT b=5                      score   0.0   tokens     14689   calls   13.54
+  CoT-SC tok-matched k=18      score   0.0   tokens     15590   calls   18.00
+  CoT-SC k=20                  score   0.0   tokens     17080   calls   20.00
+  -> ToT - token-matched CoT-SC: +0.0 pts at 0.94x the tokens
+--- Qwen3-1.7B ---
+  ToT b=5                      score   4.0   tokens     56048   calls   40.62
+  CoT-SC tok-matched k=57      score   9.0   tokens     57217   calls   57.00
+  CoT-SC k=20                  score   9.7   tokens     20157   calls   20.00
+  -> ToT - token-matched CoT-SC: -5.0 pts at 0.98x the tokens
+
+=== mini_crosswords (word% / letter%) ===
+--- OLMo-2-0425-1B-Instruct ---
+  ToT DFS                      score   6.0 /  21.6   tokens     90214   calls   75.60
+  CoT-SC tok-matched k=56      score   1.5 /  16.2   tokens     90405   calls   56.00
+  CoT-SC k=10                  score   0.7 /  15.7   tokens     16146   calls   10.00
+  -> ToT - token-matched CoT-SC: +4.5 pts at 1.00x the tokens
+--- Qwen3-1.7B ---
+  ToT DFS                      score  10.0 /  33.2   tokens    151057   calls  118.05
+  CoT-SC tok-matched k=92      score   9.0 /  33.4   tokens    150431   calls   92.00
+  CoT-SC k=10                  score   8.8 /  33.1   tokens     16367   calls   10.00
+  -> ToT - token-matched CoT-SC: +1.0 pts at 1.00x the tokens

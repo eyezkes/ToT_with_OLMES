@@ -1,0 +1,20 @@
+Q8 (Part 1 rows) - cost per instance, mean over seeds. One model call = one generated sample.
+prompt tokens = full prompt length of every call (even if vLLM reused a cached prefix).
+cotsc_tokmatch = CoT-SC with the token-matched k of Q18 (calls = k).
+
+OLMo-2-0425-1B-Instruct  game24           cot            calls=1.0  prompt_tok=443  output_tok=394  elapsed=21s
+OLMo-2-0425-1B-Instruct  game24           cotsc          calls=20.0  prompt_tok=8860  output_tok=8220  elapsed=446s
+OLMo-2-0425-1B-Instruct  game24           cotsc_tokmatch calls=18.0  prompt_tok=7974  output_tok=7616  elapsed=406s
+OLMo-2-0425-1B-Instruct  game24           io             calls=1.0  prompt_tok=186  output_tok=55  elapsed=2s
+OLMo-2-0425-1B-Instruct  mini_crosswords  cot            calls=1.0  prompt_tok=1455  output_tok=162  elapsed=4s
+OLMo-2-0425-1B-Instruct  mini_crosswords  cotsc          calls=10.0  prompt_tok=14552  output_tok=1594  elapsed=40s
+OLMo-2-0425-1B-Instruct  mini_crosswords  cotsc_tokmatch calls=56.0  prompt_tok=81494  output_tok=8911  elapsed=222s
+OLMo-2-0425-1B-Instruct  mini_crosswords  io             calls=1.0  prompt_tok=795  output_tok=33  elapsed=1s
+Qwen3-1.7B               game24           cot            calls=1.0  prompt_tok=488  output_tok=502  elapsed=29s
+Qwen3-1.7B               game24           cotsc          calls=20.0  prompt_tok=9760  output_tok=10397  elapsed=598s
+Qwen3-1.7B               game24           cotsc_tokmatch calls=57.0  prompt_tok=27817  output_tok=29401  elapsed=1694s
+Qwen3-1.7B               game24           io             calls=1.0  prompt_tok=202  output_tok=43  elapsed=2s
+Qwen3-1.7B               mini_crosswords  cot            calls=1.0  prompt_tok=1456  output_tok=182  elapsed=8s
+Qwen3-1.7B               mini_crosswords  cotsc          calls=10.0  prompt_tok=14563  output_tok=1804  elapsed=72s
+Qwen3-1.7B               mini_crosswords  cotsc_tokmatch calls=92.0  prompt_tok=133980  output_tok=16452  elapsed=656s
+Qwen3-1.7B               mini_crosswords  io             calls=1.0  prompt_tok=796  output_tok=30  elapsed=1s

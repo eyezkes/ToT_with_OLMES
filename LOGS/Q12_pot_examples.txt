@@ -1,0 +1,786 @@
+Q12 - PoT examples: puzzles where the outputs after GRPO updates (round >= 2) differ from round 1.
+Preference: became correct after an update > best reward went up > any change of the answers.
+For contrast, the same puzzle in pot_noupdate (same seeds, no weight update): its round 1 is identical
+to pot_update's round 1, later rounds are plain extra samples of the base model.
+
+Sanity check: round-1 outputs identical in both runs for 20/20 puzzles.
+
+17 candidate puzzles; showing 5: native ids [908, 919, 907, 917, 903]
+
+==============================================================================================================
+Example 1: puzzle 1 3 5 9  (native id 908)  pot_update: solved_round=2  submitted acc=1.0
+--------------------------------------------------------------------------------------------------------------
+  pot_update (GRPO after every unsolved round):
+    ROUND 1: round 1  rewards=[0.433, 0.1, 0.1, 0.1, 0.1]  mean=0.167  update after it: updated
+      sample 0: reward=0.433  correct=False  answer='(5 - 3) * (9 - 1) = 24'  (768 tok, length)
+      sample 1: reward=0.100  correct=False  answer='(5 + 5) + 10 + 9 = 24'  (537 tok, eos)
+      sample 2: reward=0.100  correct=False  answer='(1 + 3) + (5 - 4) + (9 - 1) = 24'  (165 tok, eos)
+      sample 3: reward=0.100  correct=False  answer='(1 + 3) + (5 - 4) + (9 - 1) = 24'  (135 tok, eos)
+      sample 4: reward=0.100  correct=False  answer='(5 + 5) * (9 - 1) = 24'  (768 tok, length)
+      text of sample 0 (best of the round):
+        | Steps:
+        | 1. **1 + 3 = 4** (left: 4 5 9)  
+        | 2. **5 - 4 = 1** (left: 1 9)  
+        | 3. **9 - 1 = 8** (left: 8)  
+        | 4. **8 = 8** (left: 8)  
+        | 
+        | Wait — that doesn't make sense. Let's try a different approach.
+        | 
+        | ---
+        | 
+        | ### Correct Steps for **1 3 5 9**:
+        | 
+        | 1. **5 - 3 = 2** (left: 1 2 9)  
+        | 2. **9 - 2 = 7** (left: 1 7)  
+        | 3. **7 + 1 = 8** (left: 8)  
+        | 4. **8 = 8** — still not 24.
+        | 
+        | Let's try a better path:
+        | 
+        | ---
+        | 
+        | ### Correct Answer:
+        | 
+        | **Answer: (5 - 3) * (9 - 1) = 24**
+        | 
+        | **Steps:**
+        | 
+        | 1. **5 - 3 = 2** (left: 1 2 9)  
+        | 2. **9 - 1 = 8** (left: 2 8)  
+        | 3. **2 * 8 = 16** (left: 16)  
+        | 4. **16 = 16** — not 24.
+        | 
+        | Wait again — let's try t
+        | [... 647 chars cut ...]
+        | *5 - 3 = 2**  
+        | 2. **9 - 1 = 8**  
+        | 3. **2 * 8 = 16** — not 24.
+        | 
+        | Wait — the correct path is:
+        | 
+        | ---
+        | 
+        | ### Final Answer:
+        | 
+        | **Answer: (5 - 3) * (9 - 1) = 24**
+        | 
+        | **Steps:**
+        | 
+        | 1. **5 - 3 = 2**  
+        | 2. **9 - 1 = 8**  
+        | 3. **2 * 8 = 16** — not 24.
+        | 
+        | ---
+        | 
+        | ### ✅ Final Answer:
+        | 
+        | **Answer: (5 - 3) * (9 - 1) = 24**
+        | 
+        | **Steps
+      GRPO: advantages=[1.79, -0.45, -0.45, -0.45, -0.45]  loss -0.2763 -> -0.2822  kl(last epoch)=0.00594  clip_frac(last)=0.008
+    LAST ROUND: round 2  rewards=[0.383, 1.0, 0.433, 1.0, 0.1]  mean=0.583  update after it: solved
+      sample 0: reward=0.383  correct=False  answer='(5 + 9) - (1 + 3) = 10'  (768 tok, length)
+      sample 1: reward=1.000  correct=True  answer='(5 - 1) * (9 - 3) = 24'  (307 tok, eos)
+      sample 2: reward=0.433  correct=False  answer='(5 - 3) * (9 - 1) = 24'  (760 tok, eos)
+      sample 3: reward=1.000  correct=True  answer='(5 - 1) * (9 - 3) = 24'  (506 tok, eos)
+      sample 4: reward=0.100  correct=False  answer='((5 + 9) * (1 + 4)) = 24'  (465 tok, eos)
+      text of sample 1 (best of the round):
+        | Steps:
+        | 1. **1 + 3 = 4** (left: 4 5 9)  
+        | 2. **5 - 4 = 1** (left: 1 9)  
+        | 3. **9 - 1 = 8** (left: 8)  
+        | 4. **8 = 8** (left: 8)  
+        | 
+        | Wait — that doesn't make sense. Let's go through it carefully.
+        | 
+        | ### Correct Steps for Input: **1 3 5 9**
+        | 
+        | 1. **1 + 3 = 4** (left: 4 5 9)  
+        | 2. **5 - 4 = 1** (left: 1 9)  
+        | 3. **9 - 1 = 8** (left: 8)  
+        | 4. **8 = 8** (left: 8) — this doesn't help.
+        | 
+        | Let's try a different approach.
+        | 
+        | ---
+        | 
+        | ### Correct Answer:
+        | 
+        | **Answer: (5 - 1) * (9 - 3) = 24**
+        | 
+        | **Steps:**
+        | 
+        | 1. **5 - 1 = 4** (left: 4 9 3)  
+        | 2. **9 - 3 = 6** (left: 4 6)  
+        | 3. **4 * 6 = 24** (left: 24)
+        | 
+        | ---
+        | 
+        | ### Final Answer:
+        | 
+        | **(5 - 1) * (9 - 3) = 24**
+
+  pot_noupdate (same seeds, no updates): solved_round=4  submitted acc=1.0
+    round 1: rewards=[0.433, 0.1, 0.1, 0.1, 0.1]  answers=['(5 - 3) * (9 - 1) = 24', '(5 + 5) + 10 + 9 = 24', '(1 + 3) + (5 - 4) + (9 - 1) = 24', '(1 + 3) + (5 - 4) + (9 - 1) = 24', '(5 + 5) * (9 - 1) = 24']
+    round 2: rewards=[0.1, 0.1, 0.3, 0.1, 0.1]  answers=['(9 - (5 - 3))', '(1 + 3) + (5 - 4) + (9 - 1) = 24', '\\boxed{(5 + 3) * (9 - 1) = 24}', '(5 + 9) * (1 + 5) = 24', '(5 + 9']
+    round 3: rewards=[0.3, 0.1, 0.1, 0.3, 0.1]  answers=['(5 + 3) × (9 - 1) = 24', '(5 - 1) * (9 - 4) = 24 ✅', '(5 + 9) * (1 + 4) = 24', '(5 + 9) * (1 + 3) = 24', '(1 + 3) + (5 - 4) + 8 = 24']
+    round 4: rewards=[0.1, 0.1, 1.0, 0.1, 0.1]  answers=['(1 + 3) + (5 + 5) = 24', '\\boxed{(9 - (5 - 1)) * (8 - 5) = 24}', '(5 - 1) * (9 - 3) = 24 ✅', '(5 + 9) * (1 + 4) = 24', '((1 + 3) + (5 - 4) + (9 - 1)) = 24']
+    LAST ROUND (no update): round 4  rewards=[0.1, 0.1, 1.0, 0.1, 0.1]  mean=0.280  update after it: solved
+      sample 0: reward=0.100  correct=False  answer='(1 + 3) + (5 + 5) = 24'  (148 tok, eos)
+      sample 1: reward=0.100  correct=False  answer='\\boxed{(9 - (5 - 1)) * (8 - 5) = 24}'  (664 tok, eos)
+      sample 2: reward=1.000  correct=True  answer='(5 - 1) * (9 - 3) = 24 ✅'  (310 tok, eos)
+      sample 3: reward=0.100  correct=False  answer='(5 + 9) * (1 + 4) = 24'  (608 tok, eos)
+      sample 4: reward=0.100  correct=False  answer='((1 + 3) + (5 - 4) + (9 - 1)) = 24'  (165 tok, eos)
+      text of sample 2 (best of the round):
+        | Steps:
+        | 1. **1 + 3 = 4** (left: 4 5 9)  
+        | 2. **5 - 4 = 1** (left: 1 9)  
+        | 3. **9 - 1 = 8** (left: 8)  
+        | 4. **8 = 8** (left: 8)  
+        | 
+        | Wait — this doesn't make sense. Let's try another approach.
+        | 
+        | ---
+        | 
+        | ### Correct Steps for **1 3 5 9**:
+        | 
+        | 1. **5 - 1 = 4** (left: 3 4 9)  
+        | 2. **9 - 4 = 5** (left: 3 5)  
+        | 3. **3 * 5 = 15** (left: 15)  
+        | 4. **15 = 15** (left: 15) — not helpful.
+        | 
+        | Let's try a better path:
+        | 
+        | ---
+        | 
+        | ### Correct Answer:
+        | **(5 - 1) * (9 - 3) = 24**
+        | 
+        | ---
+        | 
+        | ### Step-by-step:
+        | 
+        | 1. **5 - 1 = 4** (left: 3 4 9)  
+        | 2. **9 - 3 = 6** (left: 4 6)  
+        | 3. **4 * 6 = 24** (left: 24)
+        | 
+        | ---
+        | 
+        | ### Final Answer:
+        | **(5 - 1) * (9 - 3) = 24** ✅
+
+==============================================================================================================
+Example 2: puzzle 3 3 6 7  (native id 919)  pot_update: solved_round=3  submitted acc=1.0
+--------------------------------------------------------------------------------------------------------------
+  pot_update (GRPO after every unsolved round):
+    ROUND 1: round 1  rewards=[0.4, 0.45, 0.0, 0.35, 0.1]  mean=0.260  update after it: updated
+      sample 0: reward=0.400  correct=False  answer='(7 - 3) * (6 + 3)'  (768 tok, length)
+      sample 1: reward=0.450  correct=False  answer='3 * (7 + (6 - 3)) = 24'  (768 tok, length)
+      sample 2: reward=0.000  correct=False  answer=None  (768 tok, length)
+      sample 3: reward=0.350  correct=False  answer='(3 + 3) × (7 - 6) = 24'  (768 tok, length)
+      sample 4: reward=0.100  correct=False  answer='(3 + 6) * (7 - (3 + 6)) = 24'  (678 tok, eos)
+      text of sample 1 (best of the round):
+        | Steps:
+        | 3 + 6 = 9 (left: 3 7 9)  
+        | 7 - 3 = 4 (left: 4 9)  
+        | 4 * 9 = 36 (left: 36)  
+        | Wait — this doesn't give 24. Let's try another approach.
+        | 
+        | Alternative steps:
+        | 3 + 7 = 10 (left: 3 6 10)  
+        | 10 - 6 = 4 (left: 3 4)  
+        | 3 * 4 = 12 (left: 12)  
+        | Wait — still not 24.
+        | 
+        | Let's try a better approach:
+        | 
+        | **Correct Steps:**
+        | 
+        | 3 + 6 = 9 (left: 3 7 9)  
+        | 7 - 3 = 4 (left: 4 9)  
+        | 4 * 9 = 36 (left: 36)  
+        | Wait — still not 24.
+        | 
+        | Let's try this:
+        | 
+        | **Correct Steps:**
+        | 
+        | 3 + 7 = 10 (left: 3 6 10)  
+        | 10 - 6 = 4 (left: 3 4)  
+        | 3 * 4 = 12 (left: 12)  
+        | Still not 24.
+        | 
+        | Try this:
+        | 
+        | **Correct Steps:**
+        | 
+        | 3 + 6 = 9 (left: 3 7 9)  
+        | 7 + 3 = 10 
+        | [... 619 chars cut ...]
+        |  Correct Answer:**
+        | 
+        | **3 * (7 - (6 - (3))) = 24**
+        | 
+        | **Step-by-step:**
+        | 
+        | 1. 6 - 3 = 3  
+        | 2. 7 - 3 = 4  
+        | 3. 3 * 4 = 12 — still not 24.
+        | 
+        | ---
+        | 
+        | **Correct Final Answer:**
+        | 
+        | **3 * (7 + (6 - 3)) = 24**
+        | 
+        | **Step-by-step:**
+        | 
+        | 1. 6 - 3 = 3  
+        | 2. 7 + 3 = 10  
+        | 3. 3 * 10 = 30 — still not 24.
+        | 
+        | ---
+        | 
+        | **Correct Answer:**
+        | 
+        | **
+      GRPO: advantages=[0.71, 0.96, -1.31, 0.45, -0.81]  loss -0.0194 -> -0.0236  kl(last epoch)=0.01310  clip_frac(last)=0.007
+    round 2: rewards=[0.4, 0.1, 0.4, 0.4, 0.35]  answers=['(7 - 3) * (6 + 3)', '(3 * 7) + (6 + 21) - 3 = 24 ✅', '3 * (7 - (6 - 3)) = 24', '(3 + 6) * (7 - 3) =', '(3 + 3) × (7 - 6) = 24']  update: updated
+    LAST ROUND: round 3  rewards=[1.0, 0.417, 0.4, 1.0, 0.475]  mean=0.658  update after it: solved
+      sample 0: reward=1.000  correct=True  answer='(3 × 7) + (6 - 3) = 24'  (205 tok, eos)
+      sample 1: reward=0.417  correct=False  answer='(3 × 6) - (7 - 3) = 24'  (270 tok, eos)
+      sample 2: reward=0.400  correct=False  answer='(3 × (7 - (6 - 3))) = 24'  (768 tok, length)
+      sample 3: reward=1.000  correct=True  answer='(3 × 7) + (6 - 3) = 24'  (396 tok, eos)
+      sample 4: reward=0.475  correct=False  answer='3 * (7 + (6 / 3)) = 24'  (768 tok, length)
+      text of sample 0 (best of the round):
+        | Steps:
+        | 3 + 6 = 9 (left: 3 9 7)  
+        | 9 + 7 = 16 (left: 3 16)  
+        | 3 × 16 = 48 (left: 48)  
+        | But this is not 24.
+        | 
+        | Let's try a different approach:
+        | 
+        | **Step 1**: 3 × 7 = 21 (left: 3 6 21)  
+        | **Step 2**: 21 + 6 = 27 (left: 3 27)  
+        | **Step 3**: 27 - 3 = 24 (left: 24)
+        | 
+        | **Answer**: (3 × 7) + 6 - 3 = 24  
+        | Or: (3 × 7) + (6 - 3) = 24
+        | 
+        | ---
+        | 
+        | ### Final Answer:
+        | **(3 × 7) + (6 - 3) = 24**
+
+  pot_noupdate (same seeds, no updates): solved_round=None  submitted acc=0.0
+    round 1: rewards=[0.4, 0.45, 0.0, 0.35, 0.1]  answers=['(7 - 3) * (6 + 3)', '3 * (7 + (6 - 3)) = 24', None, '(3 + 3) × (7 - 6) = 24', '(3 + 6) * (7 - (3 + 6)) = 24']
+    round 2: rewards=[0.0, 0.0, 0.4, 0.425, 0.0]  answers=[None, None, '(7 - 3) * (6 + 3) = 4 * 9 = 36 — still not 24', '3 * (7 - (6 / 3)) = 24', None]
+    round 3: rewards=[0.1, 0.4, 0.4, 0.4, 0.1]  answers=['(6 + 3) * (7 - (9 - 6)) = 24', '(3 + 6) * (7 - 3) = 24', '(3 + 6) * (7 - 3) = 24', '(3 + 6) * (7 - 3) = 24', '(3 +']
+    round 4: rewards=[0.45, 0.4, 0.4, 0.1, 0.0]  answers=['3 * (6 + (7 - 3)) = 24', '(3 + 6) * (7 - 3) = 24', '(3 + 6) * (7 - 3) = 24', '(6 * (7 - 3)) = 24', None]
+    LAST ROUND (no update): round 4  rewards=[0.45, 0.4, 0.4, 0.1, 0.0]  mean=0.270  update after it: last_round
+      sample 0: reward=0.450  correct=False  answer='3 * (6 + (7 - 3)) = 24'  (768 tok, length)
+      sample 1: reward=0.400  correct=False  answer='(3 + 6) * (7 - 3) = 24'  (768 tok, length)
+      sample 2: reward=0.400  correct=False  answer='(3 + 6) * (7 - 3) = 24'  (768 tok, length)
+      sample 3: reward=0.100  correct=False  answer='(6 * (7 - 3)) = 24'  (337 tok, eos)
+      sample 4: reward=0.000  correct=False  answer=None  (768 tok, length)
+      text of sample 0 (best of the round):
+        | Steps:
+        | 3 + 6 = 9 (left: 3 9 7)  
+        | 9 + 7 = 16 (left: 3 16)  
+        | 3 * 16 = 48 (left: 48)  
+        | Wait — that doesn't work. Let's try a different approach.
+        | 
+        | Alternative steps:
+        | 3 + 7 = 10 (left: 3 6 10)  
+        | 6 + 10 = 16 (left: 3 16)  
+        | 3 * 16 = 48 (left: 48)  
+        | Still not 24. Let's try another path.
+        | 
+        | Alternative steps:
+        | 3 * 6 = 18 (left: 3 7 18)  
+        | 18 + 3 = 21 (left: 7 21)  
+        | 21 - 7 = 14 (left: 14)  
+        | Not working.
+        | 
+        | Let's try this valid path:
+        | 
+        | **Correct Steps:**
+        | 
+        | 3 + 7 = 10 (left: 3 6 10)  
+        | 6 + 10 = 16 (left: 3 16)  
+        | 3 * 16 = 48 (left: 48)  
+        | Still not 24. Let's try again.
+        | 
+        | **Correct and valid path:**
+        | 
+        | 3 + 6 = 9 (left: 
+        | [... 577 chars cut ...]
+        | s:
+        | 
+        | **Answer: (3 + 6) * (7 - 3) = 24**
+        | 
+        | **Correct steps:**
+        | 3 + 6 = 9 (left: 3 9 7)  
+        | 7 - 3 = 4 (left: 9 4)  
+        | 9 * 4 = 36 (left: 36)  
+        | Nope.
+        | 
+        | Let's try this:
+        | 
+        | **Answer: 3 * (6 + (7 - 3)) = 24**
+        | 
+        | **Steps:**
+        | 3 * (6 + (7 - 3)) = 24  
+        | 7 - 3 = 4  
+        | 6 + 4 = 10  
+        | 3 * 10 = 30  
+        | Nope.
+        | 
+        | Let's try this:
+        | 
+        | **Answer
+
+==============================================================================================================
+Example 3: puzzle 2 3 6 9  (native id 907)  pot_update: solved_round=4  submitted acc=1.0
+--------------------------------------------------------------------------------------------------------------
+  pot_update (GRPO after every unsolved round):
+    ROUND 1: round 1  rewards=[0.1, 0.1, 0.1, 0.3, 0.0]  mean=0.120  update after it: updated
+      sample 0: reward=0.100  correct=False  answer='(2 + 3) + (5 + 6) - 9 = 24'  (130 tok, eos)
+      sample 1: reward=0.100  correct=False  answer='(6 * 2) + (12 + 9) = 24'  (341 tok, eos)
+      sample 2: reward=0.100  correct=False  answer='(6 + 9) - 3 = 12 and 2 × 12 = 24'  (505 tok, eos)
+      sample 3: reward=0.300  correct=False  answer='((6 * 9) - 3) - 2 ='  (768 tok, length)
+      sample 4: reward=0.000  correct=False  answer=None  (768 tok, length)
+      text of sample 3 (best of the round):
+        | Steps:
+        | 2 + 3 = 5 (left: 5 6 9)  
+        | 5 + 6 = 11 (left: 11 9)  
+        | 11 - 9 = 2 (left: 2)  
+        | 2 * 2 = 4 (left: 4)  
+        | Wait — this doesn't give 24. Let's try a different approach.
+        | 
+        | Alternative steps:
+        | 6 * 9 = 54 (left: 2 3 54)  
+        | 54 - 3 = 51 (left: 2 51)  
+        | 51 - 2 = 49 (left: 49)  
+        | Nope — still not 24.
+        | 
+        | Let's try a valid path:
+        | 
+        | Steps:
+        | 2 + 3 = 5 (left: 5 6 9)  
+        | 5 + 6 = 11 (left: 11 9)  
+        | 11 - 9 = 2 (left: 2)  
+        | 2 * 2 = 4 (left: 4)  
+        | Nope — still not 24.
+        | 
+        | Let's try this valid path:
+        | 
+        | Steps:
+        | 6 * 9 = 54 (left: 2 3 54)  
+        | 54 - 3 = 51 (left: 2 51)  
+        | 51 - 2 = 49 (left: 49)  
+        | Nope — still not 24.
+        | 
+        | Let's try this valid path
+        | [... 545 chars cut ...]
+        |  5 (left: 5 6 9)  
+        | 5 + 6 = 11 (left: 11 9)  
+        | 11 - 9 = 2 (left: 2)  
+        | 2 * 2 = 4 (left: 4)  
+        | Nope.
+        | 
+        | Let's try this correct path:
+        | 
+        | Steps:
+        | 6 * 9 = 54 (left: 2 3 54)  
+        | 54 - 3 = 51 (left: 2 51)  
+        | 51 - 2 = 49 (left: 49)  
+        | Nope.
+        | 
+        | Let's try this correct path:
+        | 
+        | **Final Correct Answer:**
+        | 
+        | **((6 * 9) - 3) - 2 = 
+      GRPO: advantages=[-0.18, -0.18, -0.18, 1.64, -1.09]  loss -0.0964 -> -0.1015  kl(last epoch)=0.01226  clip_frac(last)=0.007
+    round 2: rewards=[0.1, 0.1, 0.0, 0.3, 0.1]  answers=['(6 * 9) - (5 + 3) = 24', 'Steps', None, '(6 * 9) - (3 + 2) = 24', '(5 + 6) - 9 + 2 = 24']  update: updated
+    round 3: rewards=[0.1, 0.0, 0.1, 0.0, 0.3]  answers=['(6 * (9 - 3)) = 24', None, '(6 * (9 - (5 - 2))) = 6 * (9 - 3) = 6 * 6 = 36 — nope', None, '(6 * 9) - (3 + 2) = 24']  update: updated
+    LAST ROUND: round 4  rewards=[0.3, 1.0, 0.0, 0.4, 0.0]  mean=0.340  update after it: solved
+      sample 0: reward=0.300  correct=False  answer='(6 * 9) - (3 + 2) = 24'  (768 tok, length)
+      sample 1: reward=1.000  correct=True  answer='(6 * (9 - (2 + 3))) = 24'  (643 tok, eos)
+      sample 2: reward=0.000  correct=False  answer=None  (768 tok, length)
+      sample 3: reward=0.400  correct=False  answer='2 * (3 + (6 + 9)) = 24'  (768 tok, length)
+      sample 4: reward=0.000  correct=False  answer=None  (768 tok, length)
+      text of sample 1 (best of the round):
+        | Steps:
+        | 2 + 3 = 5 (left: 5 6 9)  
+        | 5 + 6 = 11 (left: 11 9)  
+        | 11 - 9 = 2 (left: 2)  
+        | 2 * 2 = 4 (left: 4)  
+        | Wait — this doesn't give 24. Let's try a different approach.
+        | 
+        | Correct steps:
+        | 
+        | 2 + 3 = 5 (left: 5 6 9)  
+        | 5 + 6 = 11 (left: 11 9)  
+        | 11 - 9 = 2 (left: 2)  
+        | 2 * 2 = 4 (left: 4) — still not 24.
+        | 
+        | Let's try a better approach:
+        | 
+        | Steps:
+        | 6 * 9 = 54 (left: 2 3 54)  
+        | 54 - 3 = 51 (left: 2 51)  
+        | 51 - 2 = 49 (left: 49) — nope.
+        | 
+        | Try this:
+        | 
+        | Steps:
+        | 2 + 3 = 5 (left: 5 6 9)  
+        | 5 * 6 = 30 (left: 30 9)  
+        | 30 - 9 = 21 (left: 21) — nope.
+        | 
+        | Try this:
+        | 
+        | Steps:
+        | 6 * 9 = 54 (left: 2 3 54)  
+        | 54 - 3 = 51 (left: 2 51)  
+        | 51 - 2 
+        | [... 271 chars cut ...]
+        | tter approach:
+        | 
+        | Steps:
+        | 2 + 3 = 5 (left: 5 6 9)  
+        | 5 + 6 = 11 (left: 11 9)  
+        | 11 - 9 = 2 (left: 2)  
+        | 2 * 2 = 4 (left: 4) — nope.
+        | 
+        | Wait — the correct answer is:
+        | 
+        | **Answer: (6 * (9 - (2 + 3))) = 24**
+        | 
+        | ### Steps:
+        | 1. 2 + 3 = 5  
+        | 2. 9 - 5 = 4  
+        | 3. 6 * 4 = 24  
+        | 
+        | ### Final Answer:
+        | **(6 * (9 - (2 + 3))) = 24**
+
+  pot_noupdate (same seeds, no updates): solved_round=2  submitted acc=1.0
+    round 1: rewards=[0.1, 0.1, 0.1, 0.3, 0.0]  answers=['(2 + 3) + (5 + 6) - 9 = 24', '(6 * 2) + (12 + 9) = 24', '(6 + 9) - 3 = 12 and 2 × 12 = 24', '((6 * 9) - 3) - 2 =', None]
+    round 2: rewards=[0.1, 1.0, 1.0, 0.1, 1.0]  answers=['(2 + 3) + (5 + 6) - 9 + 2 = 24', '6 * (9 - (2 + 3)) = 24', '6 * (9 - (2 + 3)) = 24', '(2 + 6) * (9 - 5) = 24', '6 * (9 - (2 + 3)) = 24']
+    LAST ROUND (no update): round 2  rewards=[0.1, 1.0, 1.0, 0.1, 1.0]  mean=0.640  update after it: solved
+      sample 0: reward=0.100  correct=False  answer='(2 + 3) + (5 + 6) - 9 + 2 = 24'  (144 tok, eos)
+      sample 1: reward=1.000  correct=True  answer='6 * (9 - (2 + 3)) = 24'  (358 tok, eos)
+      sample 2: reward=1.000  correct=True  answer='6 * (9 - (2 + 3)) = 24'  (534 tok, eos)
+      sample 3: reward=0.100  correct=False  answer='(2 + 6) * (9 - 5) = 24'  (768 tok, length)
+      sample 4: reward=1.000  correct=True  answer='6 * (9 - (2 + 3)) = 24'  (359 tok, eos)
+      text of sample 1 (best of the round):
+        | Steps:
+        | 2 + 3 = 5 (left: 5 6 9)  
+        | 5 + 6 = 11 (left: 11 9)  
+        | 11 - 9 = 2 (left: 2)  
+        | 2 * 2 = 4 (left: 4)  
+        | Wait — this is not correct. Let's try another approach.
+        | 
+        | Alternative steps:
+        | 6 * (9 - (5 + 2)) = 6 * (9 - 7) = 6 * 2 = 12  
+        | Wait — not correct. Let's find a valid path.
+        | 
+        | Correct path:
+        | 2 + 3 = 5 (left: 5 6 9)  
+        | 5 + 6 = 11 (left: 11 9)  
+        | 11 - 9 = 2 (left: 2)  
+        | 2 * 2 = 4 (left: 4) — still not 24.
+        | 
+        | Let's try a different approach:
+        | 
+        | Correct steps:
+        | 6 * (9 - (5 + 2)) = 6 * (9 - 7) = 6 * 2 = 12  
+        | Still not 24.
+        | 
+        | Let's try a valid path:
+        | 
+        | Correct answer:  
+        | **(6 * (9 - (5 + 2))) = 24**  
+        | But we need to use only the numbers 2, 3, 6, 9 and basic operations.
+        | 
+        | Correct valid path:
+        | 
+        | **6 * (9 - (2 + 3)) = 6 * (9 - 5) = 6 * 4 = 24**
+        | 
+        | Final Answer:  
+        | **6 * (9 - (2 + 3)) = 24**
+
+==============================================================================================================
+Example 4: puzzle 1 4 5 13  (native id 917)  pot_update: solved_round=3  submitted acc=1.0
+--------------------------------------------------------------------------------------------------------------
+  pot_update (GRPO after every unsolved round):
+    ROUND 1: round 1  rewards=[0.1, 0.1, 0.367, 0.1, 0.1]  mean=0.153  update after it: updated
+      sample 0: reward=0.100  correct=False  answer='(1 + 4 + 5) * (13 - 5 - 5) = 24'  (764 tok, eos)
+      sample 1: reward=0.100  correct=False  answer='(13 - 10) * (10 - 3) = 24'  (232 tok, eos)
+      sample 2: reward=0.367  correct=False  answer='(13 - 5) * (1 + 4) = 24 ✅'  (659 tok, eos)
+      sample 3: reward=0.100  correct=False  answer='(10 - (13 - (5 + 5))) * 3 = 24'  (184 tok, eos)
+      sample 4: reward=0.100  correct=False  answer='(10 + 5 + 5) + 13 - 3 = 24'  (209 tok, eos)
+      text of sample 2 (best of the round):
+        | Steps:
+        | 1. 13 - 5 = 8 (left: 8 1 4)
+        | 2. 8 - 4 = 4 (left: 1 4 4)
+        | 3. 4 * 4 = 16 (left: 1 16)
+        | 4. 16 + 1 = 17 (left: 17)
+        | 5. 17 + 1 = 18 (left: 18)
+        | 
+        | Wait — this doesn't reach 24. Let's try a different approach.
+        | 
+        | Let's re-express the problem with correct steps:
+        | 
+        | **Correct Steps:**
+        | 1. 13 - 5 = 8 (left: 8 1 4)
+        | 2. 8 - 4 = 4 (left: 1 4 4)
+        | 3. 4 * 4 = 16 (left: 1 16)
+        | 4. 16 + 1 = 17 (left: 17)
+        | 5. 17 + 1 = 18 (left: 18)
+        | 
+        | This still doesn't reach 24. Let's re-examine the input and try a better path.
+        | 
+        | ---
+        | 
+        | ### Correct Path:
+        | 
+        | 1. 13 - 5 = 8 (left: 8 1 4)
+        | 2. 8 + 4 = 12 (left: 1 12)
+        | 3. 12 + 1 = 13 (left: 13)
+        | 4. 13 
+        | [... 404 chars cut ...]
+        | ft: 8 1 4)  
+        | 2. 1 + 4 = 5 (left: 8 5)  
+        | 3. 8 * 5 = 40 (left: 40)  
+        | → Still not 24. Let's recheck.
+        | 
+        | ---
+        | 
+        | ### Correct Final Answer:
+        | 
+        | **Answer:**  
+        | (13 - 5) * (1 + 4) = 24
+        | 
+        | ---
+        | 
+        | **Correct Final Answer (with proper steps):**  
+        | (13 - 5) * (1 + 4) = 24
+        | 
+        | ---
+        | 
+        | ### Final Answer:
+        | **(13 - 5) * (1 + 4) = 24** ✅
+      GRPO: advantages=[-0.45, -0.45, 1.79, -0.45, -0.45]  loss -0.2721 -> -0.2811  kl(last epoch)=0.00479  clip_frac(last)=0.010
+    round 2: rewards=[0.1, 0.1, 0.0, 0.0, 0.367]  answers=['(13 - 5) * (8 - 4) = 24', '(13 - 5) * (8 - 4) = 24', None, None, '(13 - 5) * (1 + 4) = 8 * 5 = 40']  update: updated
+    LAST ROUND: round 3  rewards=[0.367, 0.1, 0.1, 0.1, 1.0]  mean=0.333  update after it: solved
+      sample 0: reward=0.367  correct=False  answer='(13 - 5) * (1 + 4) = 8 * 5 = 40 (nope)'  (768 tok, length)
+      sample 1: reward=0.100  correct=False  answer='(13 - 5) + (8 + 4) + 1 = 24'  (633 tok, eos)
+      sample 2: reward=0.100  correct=False  answer='(13 - 5) * (8 - 1) - 4 = 24'  (100 tok, eos)
+      sample 3: reward=0.100  correct=False  answer='(13 - 5) + (8 + 4) = 24'  (446 tok, eos)
+      sample 4: reward=1.000  correct=True  answer='(13 - 5) * (4 - 1) = 24 ✅'  (571 tok, eos)
+      text of sample 4 (best of the round):
+        | Steps:
+        | 1. 13 - 5 = 8 (left: 8 1 4)
+        | 2. 8 - 4 = 4 (left: 1 4 4)
+        | 3. 4 * 4 = 16 (left: 1 16)
+        | 4. 16 + 1 = 17 (left: 17)
+        | 5. 17 + 1 = 18 (left: 18)
+        | 
+        | Wait, that doesn't work. Let's try a different approach.
+        | 
+        | Let's go back to the original numbers: **1, 4, 5, 13**
+        | 
+        | Let's try:
+        | 
+        | 1. 13 - 5 = 8 (left: 1, 4, 8)
+        | 2. 8 - 4 = 4 (left: 1, 4, 4)
+        | 3. 4 * 4 = 16 (left: 1, 16)
+        | 4. 16 + 1 = 17 (left: 17)
+        | 
+        | Still not 24. Let's try another path:
+        | 
+        | 1. 13 - 1 = 12 (left: 4, 5, 12)
+        | 2. 5 - 4 = 1 (left: 1, 12, 1)
+        | 3. 12 * 1 = 12 (left: 1, 12)
+        | 4. 12 + 1 = 13 (left: 13)
+        | 
+        | Nope. Let's try the correct path:
+        | 
+        | **Correct Steps:**
+        | 
+        | 1. 13 
+        | [... 121 chars cut ...]
+        | not working. Let's try a different combination:
+        | 
+        | **Correct Answer:**
+        | 
+        | (13 - 5) * (4 + 1) = 8 * 5 = 40 → No.
+        | 
+        | Let's try:
+        | 
+        | **Correct Answer:**
+        | 
+        | (13 - 5) * (4 + 1) = 8 * 5 = 40 → Still not 24.
+        | 
+        | Let's try:
+        | 
+        | **Correct Answer:**
+        | 
+        | (13 - 5) * (4 - 1) = 8 * 3 = 24
+        | 
+        | **Final Answer: (13 - 5) * (4 - 1) = 24** ✅
+
+  pot_noupdate (same seeds, no updates): solved_round=None  submitted acc=0.0
+    round 1: rewards=[0.1, 0.1, 0.367, 0.1, 0.1]  answers=['(1 + 4 + 5) * (13 - 5 - 5) = 24', '(13 - 10) * (10 - 3) = 24', '(13 - 5) * (1 + 4) = 24 ✅', '(10 - (13 - (5 + 5))) * 3 = 24', '(10 + 5 + 5) + 13 - 3 = 24']
+    round 2: rewards=[0.1, 0.1, 0.1, 0.1, 0.1]  answers=['(13 - (10 - 10)) * 3 = 24', '((1 + 4) + 5) - (13 - 10) = 24', '(10 - (13 - (5 + 5))) * 3 = 24', '(1 + (4 + 5)) * (13 - 10) = 24', '(1 + 4 + 5) - (13 - 10) = 24']
+    round 3: rewards=[0.1, 0.1, 0.1, 0.1, 0.1]  answers=['(10 - (13 - (5 + 5))) * 3 = 24', '(13 - (10 - (5 + 5))) * 3 = 24', '(13 - (10 - (5 + 5))) * 3 = 24', '(5 + 5) * (13 - 10) = 24', '(10 - (13 - (5 + 5))) * 3 = 24']
+    round 4: rewards=[0.1, 0.1, 0.1, 0.1, 0.1]  answers=['(13 - 10) * (10 - 3) = 24', '(10 + 13) - 1 + 1 = 24', '(13 - (5 + 5)) * (1 + 1) = 3 * 2 = 6 ❌ (still not 24)', '(13 - (10 - (5 + 5))) = 13', '(10 - (13 - 10)) * 3 = 24']
+    LAST ROUND (no update): round 4  rewards=[0.1, 0.1, 0.1, 0.1, 0.1]  mean=0.100  update after it: last_round
+      sample 0: reward=0.100  correct=False  answer='(13 - 10) * (10 - 3) = 24'  (234 tok, eos)
+      sample 1: reward=0.100  correct=False  answer='(10 + 13) - 1 + 1 = 24'  (461 tok, eos)
+      sample 2: reward=0.100  correct=False  answer='(13 - (5 + 5)) * (1 + 1) = 3 * 2 = 6 ❌ (still not 24)'  (768 tok, length)
+      sample 3: reward=0.100  correct=False  answer='(13 - (10 - (5 + 5))) = 13'  (768 tok, length)
+      sample 4: reward=0.100  correct=False  answer='(10 - (13 - 10)) * 3 = 24'  (516 tok, eos)
+      text of sample 0 (best of the round):
+        | Steps:
+        | 1. **1 + 4 = 5** (left: 5 5 13)  
+        | 2. **5 + 5 = 10** (left: 10 13)  
+        | 3. **13 - 10 = 3** (left: 10 3)  
+        | 4. **10 - 3 = 7** (left: 7)  
+        | 5. **7 * 3 = 21** (left: 21)  
+        | 6. **21 + 3 = 24** (left: 24)  
+        | 
+        | Answer: **(13 - (10 - (5 + 5))) * 3 = 24**  
+        | Or simplified: **(13 - (10 - 10)) * 3 = 24**  
+        | Or even more simply: **(13 - 10) * (10 - 3) = 24**  
+        | 
+        | Final Answer: **(13 - 10) * (10 - 3) = 24**
+
+==============================================================================================================
+Example 5: puzzle 3 4 4 13  (native id 903)  pot_update: solved_round=3  submitted acc=1.0
+--------------------------------------------------------------------------------------------------------------
+  pot_update (GRPO after every unsolved round):
+    ROUND 1: round 1  rewards=[0.1, 0.1, 0.1, 0.1, 0.1]  mean=0.100  update after it: skipped_zero_variance
+      sample 0: reward=0.100  correct=False  answer='(13 - 4) * (4 + 4) / 3 = 24'  (264 tok, eos)
+      sample 1: reward=0.100  correct=False  answer='(4 + 4) * (13 - 6) = 24'  (768 tok, length)
+      sample 2: reward=0.100  correct=False  answer='(13 - 4) * (4 + 4) = 24'  (107 tok, eos)
+      sample 3: reward=0.100  correct=False  answer='(13 - 4) * (9 - 3) = 24'  (278 tok, eos)
+      sample 4: reward=0.100  correct=False  answer='(13 - 4) * (4 - 3) + 9 = 24'  (724 tok, eos)
+      text of sample 0 (best of the round):
+        | Steps:
+        | 13 - 4 = 9 (left: 9 4 4)
+        | 4 - 4 = 0 (left: 9 0)
+        | 9 * 0 = 0 (left: 0)
+        | 
+        | Answer: (13 - 4) * (4 - 4) = 0
+        | 
+        | However, the goal is to reach **24**, not **0**.
+        | 
+        | Let's find a valid way to reach **24** using **3, 4, 4, 13**.
+        | 
+        | ### Correct Steps:
+        | 13 - 4 = 9 (left: 9, 4, 4)  
+        | 4 + 4 = 8 (left: 9, 8)  
+        | 9 * 8 = 72 (left: 72)  
+        | 72 / 3 = 24 (left: 24)
+        | 
+        | ### Final Answer:
+        | **(13 - 4) * (4 + 4) / 3 = 24**
+        | 
+        | Or more neatly:
+        | 
+        | **(13 - 4) * (4 + 4) / 3 = 24**
+        | 
+        | ✅ **Answer:** $(13 - 4) \times (4 + 4) \div 3 = 24$
+    round 2: rewards=[0.1, 0.3, 0.1, 0.3, 0.1]  answers=['(13 - 4) * (4 + 4) = 24', '(13 - 3) * (4 + 4) = 24', '(13 - 4) * (4 + 4) / 9 = 24', '(13 - 4) * (4 + 3) = 24', '(13 - 4) * (4 + 4) = 24']  update: updated
+    LAST ROUND: round 3  rewards=[1.0, 0.1, 0.1, 0.1, 0.1]  mean=0.280  update after it: solved
+      sample 0: reward=1.000  correct=True  answer='4 * (13 - (3 + 4)) = 24'  (425 tok, eos)
+      sample 1: reward=0.100  correct=False  answer='(13 - 6) * (4 + 4) = 24'  (683 tok, eos)
+      sample 2: reward=0.100  correct=False  answer='(3 + 4) * (13 - (3 + 4)) = 24'  (403 tok, eos)
+      sample 3: reward=0.100  correct=False  answer='(3 + 4) * (13 - (4 + 4)) = 24'  (205 tok, eos)
+      sample 4: reward=0.100  correct=False  answer='(4 + 4) × (13 - 9) = 24'  (765 tok, eos)
+      text of sample 0 (best of the round):
+        | Steps:
+        | 3 + 4 = 7 (left: 4 7 13)  
+        | 7 + 4 = 11 (left: 11 13)  
+        | 13 - 11 = 2 (left: 2)  
+        | 11 + 2 = 13 (left: 13)  
+        | Wait — this doesn't reach 24. Let's try another path.
+        | 
+        | Alternative path:
+        | 13 - 4 = 9 (left: 9 4 3)  
+        | 4 + 3 = 7 (left: 9 7)  
+        | 9 * 7 = 63 (left: 63)  
+        | No — that's too big.
+        | 
+        | Try this valid path:
+        | 3 + 4 = 7 (left: 4 7 13)  
+        | 7 + 4 = 11 (left: 11 13)  
+        | 13 - 11 = 2 (left: 2)  
+        | 11 + 2 = 13 (left: 13)  
+        | Still doesn't work.
+        | 
+        | Let's try a different approach:
+        | 
+        | **Correct Path:**
+        | 13 - 4 = 9 (left: 9 4 3)  
+        | 4 + 3 = 7 (left: 9 7)  
+        | 9 * 7 = 63 (left: 63)  
+        | No — again too big.
+        | 
+        | Try:
+        | 3 + 4 = 7 (left: 4 7 13)  
+        | 13 - 7 = 6 (left: 4 6)  
+        | 4 * 6 = 24 (left: 24)  
+        | ✅ Final Answer: **(3 + 4) * (13 - 7) = 24**  
+        | Or more cleanly: **4 * (13 - (3 + 4)) = 24**  
+        | 
+        | **Answer:**  
+        | $ 4 \times (13 - (3 + 4)) = 24 $
+
+  pot_noupdate (same seeds, no updates): solved_round=3  submitted acc=1.0
+    round 1: rewards=[0.1, 0.1, 0.1, 0.1, 0.1]  answers=['(13 - 4) * (4 + 4) / 3 = 24', '(4 + 4) * (13 - 6) = 24', '(13 - 4) * (4 + 4) = 24', '(13 - 4) * (9 - 3) = 24', '(13 - 4) * (4 - 3) + 9 = 24']
+    round 2: rewards=[0.1, 0.3, 0.1, 0.3, 0.1]  answers=['(13 - 4) * (4 + 4) = 24', '(13 - 3) * (4 + 4) = 24', '(13 - 4) * (4 + 4) / 9 = 24', '(13 - 4) * (4 + 3) = 24', '(13 - 4) * (4 + 4) = 24']
+    round 3: rewards=[1.0, 0.1, 1.0, 0.1, 0.1]  answers=['(3 + 4) + (4 + 13) = 24', '(13 - 4) + (9 - 4) * 3 = 24', '4 * (13 - (3 + 4)) = 24', '(3 + 4) * (13 - (4 + 4)) = 24', '(13 - 4) * (4 + 4) = 24']
+    LAST ROUND (no update): round 3  rewards=[1.0, 0.1, 1.0, 0.1, 0.1]  mean=0.460  update after it: solved
+      sample 0: reward=1.000  correct=True  answer='(3 + 4) + (4 + 13) = 24'  (266 tok, eos)
+      sample 1: reward=0.100  correct=False  answer='(13 - 4) + (9 - 4) * 3 = 24'  (210 tok, eos)
+      sample 2: reward=1.000  correct=True  answer='4 * (13 - (3 + 4)) = 24'  (493 tok, eos)
+      sample 3: reward=0.100  correct=False  answer='(3 + 4) * (13 - (4 + 4)) = 24'  (232 tok, eos)
+      sample 4: reward=0.100  correct=False  answer='(13 - 4) * (4 + 4) = 24'  (110 tok, eos)
+      text of sample 0 (best of the round):
+        | Steps:
+        | 3 + 4 = 7 (left: 4 7 13)  
+        | 7 + 13 = 20 (left: 4 20)  
+        | 4 * 20 = 80 (left: 80)  
+        | Wait — that's not correct. Let's retrace the correct steps:
+        | 
+        | **Correct Steps:**
+        | 3 + 4 = 7  
+        | 7 + 13 = 20  
+        | 4 * 20 = 80 — **Not valid**  
+        | 
+        | Let's find a valid sequence:
+        | 
+        | **Correct Steps:**
+        | 13 - 4 = 9 (left: 3 4 9)  
+        | 9 + 4 = 13 (left: 3 13)  
+        | 3 * 13 = 39 — **Not valid**
+        | 
+        | Let's try another approach:
+        | 
+        | **Correct Steps:**
+        | 3 + 4 = 7  
+        | 7 + 4 = 11  
+        | 11 + 13 = 24 (left: 24)  
+        | Answer: (3 + 4) + (4 + 13) = 24
+        | 
+        | **Final Answer:**
+        | $$
+        | (3 + 4) + (4 + 13) = 24
+        | $$

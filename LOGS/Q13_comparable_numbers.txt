@@ -1,0 +1,22 @@
+Q13 - extra numbers for the comparison with the ToT paper (Game of 24, TEST set).
+avg single sample = mean correctness of every CoT sample in the k=20 runs (3 seeds x 20 x 100 = 6000),
+which is how the paper computes its CoT number. any-correct = at least 1 of the 20 samples is correct (oracle).
+
+OLMo-2-0425-1B-Instruct: avg single sample 0.0% (2/6000); any-correct k=20 0.7% (2/300 puzzle-seed pairs)
+Qwen3-1.7B: avg single sample 8.1% (485/6000); any-correct k=20 41.7% (125/300 puzzle-seed pairs)
+
+Few-shot overlap: test puzzle 999 (4 9 10 13) is an example in the IO and CoT prompts and in value_last.
+Column 1: runs where 999 is solved; column 2: accuracy with / without puzzle 999 (pooled over seeds).
+
+  OLMo-2-0425-1B-Instruct  io      solved in 3/3 run(s); accuracy 1.0% -> 0.0%
+  OLMo-2-0425-1B-Instruct  cot     solved in 0/3 run(s); accuracy 0.0% -> 0.0%
+  OLMo-2-0425-1B-Instruct  cotsc   solved in 0/3 run(s); accuracy 0.0% -> 0.0%
+  OLMo-2-0425-1B-Instruct  tot_b1  solved in 0/1 run(s); accuracy 0.0% -> 0.0%
+  OLMo-2-0425-1B-Instruct  tot_b3  solved in 0/1 run(s); accuracy 0.0% -> 0.0%
+  OLMo-2-0425-1B-Instruct  tot_b5  solved in 0/1 run(s); accuracy 0.0% -> 0.0%
+  Qwen3-1.7B               io      solved in 3/3 run(s); accuracy 6.3% -> 5.4%
+  Qwen3-1.7B               cot     solved in 3/3 run(s); accuracy 8.7% -> 7.7%
+  Qwen3-1.7B               cotsc   solved in 3/3 run(s); accuracy 9.7% -> 8.8%
+  Qwen3-1.7B               tot_b1  solved in 0/1 run(s); accuracy 2.0% -> 2.0%
+  Qwen3-1.7B               tot_b3  solved in 0/1 run(s); accuracy 2.0% -> 2.0%
+  Qwen3-1.7B               tot_b5  solved in 0/1 run(s); accuracy 4.0% -> 4.0%

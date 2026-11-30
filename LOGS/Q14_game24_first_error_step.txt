@@ -1,0 +1,85 @@
+Q14 (extra) - first problem in every failed Game of 24 output (TEST set), all 4 methods. AUTOMATIC labels.
+Adds the category 'valid but dead-end step' (brute force: 24 cannot be reached from the numbers left).
+Chain checked = first attempt (first 3 step lines before 'Answer:'). Only the FIRST problem is counted;
+in one step: wrong numbers / wrong 'left' list > arithmetic > dead end.
+CoT, CoT-SC: 3 seeds (CoT-SC: the sample that gave the vote winner). ToT b=5: 1 run, path of the submitted
+answer, or the best kept path if there is no final answer. IO writes no steps, so it has no step number.
+
+################ OLMo-2-0425-1B-Instruct ################
+=== IO: 297 failures (no steps; label of the final expression) ===
+  invents/reuses a number: 165 (55.6%); arithmetic error: 98 (33.0%); right numbers, expression is not 24: 34 (11.4%)
+  (Here 'arithmetic error' = right numbers, claimed '= 24', but the value is not 24.)
+
+=== CoT: 300 failures ===
+  step 1: 267 (89.0%)  invents/reuses a number: 178; valid but dead-end step: 89
+  step 2: 33 (11.0%)  invents/reuses a number: 33
+  step 3: 0 (0.0%)  
+  examples (first failure of each step/category pair):
+    [seed7/doc0] puzzle 4 5 6 10: step 1, invents/reuses a number: '4 + 5 = 9 (left: 6 10)': left list 6 10 != remaining 6 9 10
+    [seed7/doc3] puzzle 3 4 4 13: step 2, invents/reuses a number: '4 * 4 = 16 (left: 9 4 16)': uses 4 4 but only 3 4 9 are available
+    [seed7/doc4] puzzle 6 7 8 9: step 1, valid but dead-end step: '6 + 8 = 14 (left: 7 9 14)': no solution from 7 9 14
+
+=== CoT-SC k=20: 300 failures ===
+  step 1: 264 (88.0%)  invents/reuses a number: 185; valid but dead-end step: 79
+  step 2: 36 (12.0%)  invents/reuses a number: 36
+  step 3: 0 (0.0%)  
+  examples (first failure of each step/category pair):
+    [seed7/doc0] puzzle 4 5 6 10: step 1, invents/reuses a number: '4 + 5 = 9 (left: 6 10)': left list 6 10 != remaining 6 9 10
+    [seed7/doc3] puzzle 3 4 4 13: step 2, invents/reuses a number: '4 * 9 = 36 (left: 3 4 9)': left list 3 4 9 != remaining 3 36
+    [seed7/doc4] puzzle 6 7 8 9: step 1, valid but dead-end step: '6 + 7 = 13 (left: 8 9 13)': no solution from 8 9 13
+
+=== ToT b=5: 100 failures ===
+  step 1: 99 (99.0%)  invents/reuses a number: 91; step line not readable: 6; valid but dead-end step: 2
+  step 2: 1 (1.0%)  invents/reuses a number: 1
+  step 3: 0 (0.0%)  
+  evaluator at the first bad step: no 'sure' rating: 50; 'sure' in its 3 ratings: 50
+  examples (first failure of each step/category pair):
+    [900] puzzle 4 5 6 10: step 1, invents/reuses a number: '4 + 5 = 9 (left: 6 10)': left list 6 10 != remaining 6 9 10 | evaluator ['impossible', 'impossible', 'impossible']
+    [915] puzzle 3 4 6 11: step 1, step line not readable:  | evaluator ['unknown', 'sure', 'sure']
+    [917] puzzle 1 4 5 13: step 1, valid but dead-end step: '5 - 1 = 4 (left: 4 4 13)': no solution from 4 4 13 | evaluator ['impossible', 'impossible', 'impossible']
+    [934] puzzle 5 8 11 12: step 2, invents/reuses a number: '6 - 2 = 4 (left: 4 12 8)': uses 6 2 but only 6 8 12 are available | evaluator ['sure', 'likely', 'sure']
+
+################ Qwen3-1.7B ################
+=== IO: 281 failures (no steps; label of the final expression) ===
+  arithmetic error: 188 (66.9%); invents/reuses a number: 93 (33.1%)
+  (Here 'arithmetic error' = right numbers, claimed '= 24', but the value is not 24.)
+
+=== CoT: 274 failures ===
+  step 1: 205 (74.8%)  valid but dead-end step: 166; invents/reuses a number: 39
+  step 2: 53 (19.3%)  valid but dead-end step: 47; invents/reuses a number: 6
+  step 3: 8 (2.9%)  valid but dead-end step: 4; invents/reuses a number: 4
+  no step problem - no readable step lines: 8 (2.9%)
+  examples (first failure of each step/category pair):
+    [seed7/doc0] puzzle 4 5 6 10: step 1, valid but dead-end step: '4 + 5 = 9 (left: 9 6 10)': no solution from 6 9 10
+    [seed7/doc3] puzzle 3 4 4 13: step 3, valid but dead-end step: '13 - 11 = 2 (left: 2)': no solution from 2
+    [seed7/doc4] puzzle 6 7 8 9: step 1, invents/reuses a number: '6 + 7 = 13 (left: 6 7 13)': left list 6 7 13 != remaining 8 9 13
+    [seed7/doc7] puzzle 2 3 6 9: step 2, valid but dead-end step: '5 + 6 = 11 (left: 11 9)': no solution from 9 11
+    [seed7/doc15] puzzle 3 4 6 11: step 3, invents/reuses a number: '11 - 13 = -2 (left: -2 24)': left list 2 24 != remaining -2
+    [seed7/doc17] puzzle 1 4 5 13: step 2, invents/reuses a number: '8 - 4 = 4 (left: 1 4 4)': left list 1 4 4 != remaining 1 4
+
+=== CoT-SC k=20: 271 failures ===
+  step 1: 204 (75.3%)  valid but dead-end step: 160; invents/reuses a number: 44
+  step 2: 54 (19.9%)  valid but dead-end step: 47; invents/reuses a number: 7
+  step 3: 3 (1.1%)  valid but dead-end step: 2; invents/reuses a number: 1
+  no step problem - no readable step lines: 8 (3.0%)
+  no step problem - 3 valid steps reach 24, only the final expression is wrong: 2 (0.7%)
+  examples (first failure of each step/category pair):
+    [seed7/doc0] puzzle 4 5 6 10: step 1, valid but dead-end step: '4 + 5 = 9 (left: 9 6 10)': no solution from 6 9 10
+    [seed7/doc3] puzzle 3 4 4 13: step 1, invents/reuses a number: '13 - 4 = 9 (left: 9 4 4)': left list 9 4 4 != remaining 3 4 9
+    [seed7/doc11] puzzle 1 2 8 13: step 2, valid but dead-end step: '8 - 3 = 5 (left: 5 13)': no solution from 5 13
+    [seed7/doc15] puzzle 3 4 6 11: step 3, invents/reuses a number: '11 - 13 = -2 (left: -2 24)': left list 2 24 != remaining -2
+    [seed7/doc23] puzzle 2 4 6 12: step 3, valid but dead-end step: '12 * 12 = 144 (left: 144)': no solution from 144
+    [seed7/doc26] puzzle 3 6 9 12: step 2, invents/reuses a number: '12 + 12 = 24 (left: 24)': left list 24 != remaining 6 24
+
+=== ToT b=5: 96 failures ===
+  step 1: 80 (83.3%)  invents/reuses a number: 64; valid but dead-end step: 16
+  step 2: 11 (11.5%)  invents/reuses a number: 9; valid but dead-end step: 2
+  step 3: 1 (1.0%)  invents/reuses a number: 1
+  no step problem - 3 valid steps reach 24, only the final expression is wrong: 4 (4.2%)
+  evaluator at the first bad step: 'sure' in its 3 ratings: 50; no 'sure' rating: 42
+  examples (first failure of each step/category pair):
+    [900] puzzle 4 5 6 10: step 1, invents/reuses a number: '6 + 4 = 10 (left: 5 9 10)': left list 5 9 10 != remaining 5 10 10 | evaluator ['sure', 'unknown', 'sure']
+    [905] puzzle 1 11 11 13: step 2, invents/reuses a number: '11 - 12 = -1 (left: -1 12 13)': left list 1 12 13 != remaining -1 13 | evaluator ['sure', 'sure', 'sure']
+    [910] puzzle 4 5 7 9: step 1, valid but dead-end step: '9 + 4 = 13 (left: 5 7 13)': no solution from 5 7 13 | evaluator ['unknown', 'unknown', 'unknown']
+    [924] puzzle 6 7 8 11: step 2, valid but dead-end step: '6 * 4 = 24 (left: 24 8)': no solution from 8 24 | evaluator ['sure', 'sure', 'sure']
+    [953] puzzle 2 3 6 6: step 3, invents/reuses a number: '10 - 4 = 6 (left: 4 6)': uses 10 4 but only 4 6 are available | evaluator ['sure', 'sure', 'sure']

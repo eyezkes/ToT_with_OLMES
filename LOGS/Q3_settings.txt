@@ -1,0 +1,37 @@
+Q3 - FINAL settings of the reported runs (TEST sets). Built from the saved run configs (no GPU runs):
+  workspace/part1 and part1_tokmatch (40 task configs), workspace/part2 (10 ToT runs), workspace/part3/qwen
+  pot_update and pot_noupdate (2 runs). Each row below was the same in all the runs it covers.
+
+General
+  temperature 0.7 for every call (including evaluator calls)
+  Parts 1-2: vLLM, float16, max length 4096. PoT: HF transformers + PEFT, bfloat16 (more: LOGS/Q9_pot_settings.txt)
+  Part 1 seeds: 1234, 42, 7 (sample i uses seed*100 + i). Token-matched CoT-SC, ToT and PoT: seed 1234.
+  PoT: round r of puzzle i uses seed*1000 + i*10 + r.
+  Test: Game24 rows 900-999 (PoT: 900-919); Crosswords games 0, 5, ..., 95.
+  CoT-SC: k = 20 (Game24), k = 10 (Crosswords); smaller k = first k samples of the same run.
+    Token-matched k (sampled separately): OLMo 18 / 56, Qwen 57 / 92 (Game24 / Crosswords).
+  ToT Game24: b = 1, 3, 5; at most 10 children per state.
+  ToT Crosswords: at most 3 candidates per state (no-backtrack run: 1), at most 100 visited states,
+    environment step count must stay below 10, pruning on in both runs.
+
+Per call. \n = newline. Qwen: in every row, the prefill comes after the empty think block
+  (<think>\n\n</think>\n\n). Thinking is off in all runs.
+
+call                       max new  samples      stop                  prefill (start of the assistant turn)
+--------------------------------------------------------------------------------------------------------------------------------
+Game24 IO                       64  1            \nInput:              Answer:
+Game24 CoT / CoT-SC            768  1 / k        \nInput:              Steps:\n
+Crosswords IO                   96  1            \n\n, \nInput:        Output:\n
+Crosswords CoT / CoT-SC        512  1 / k        \nInput:              Thoughts:\n
+ToT Game24 propose             256  1            \nInput:              Input: {current_numbers}\nPossible next steps:\n
+ToT Game24 value               128  3            none                  {current_numbers}\n
+ToT Game24 final               128  1            \nInput:              Steps:\n{state}
+ToT Game24 value_last           64  3            \nInput:              Input: {puzzle}\nAnswer: {answer_expression}\nJudge:\n
+ToT Crosswords propose         256  8            \n\n                  {first_id}. 
+ToT Crosswords value           128  1 per clue   none                  {clue}: {letters}\n
+PoT Game24 sample              768  5 per round  \nInput:              Steps:\n
+
+Notes
+  final = writes the final answer ({state} = steps so far); value_last = rates the final answer.
+  ToT Crosswords propose: {first_id} = first unfilled word, else first "Changed" word; if there is none, no prefill.
+  The 128-token value limit cut many evaluator outputs: see LOGS/Q15_Q16_evaluator_and_search.txt, part A.

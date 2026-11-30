@@ -1,0 +1,35 @@
+Q8 - all methods, TEST sets. Part 1 (IO, CoT, CoT-SC) = mean over 3 seeds; ToT = one run (seed 1234).
+Cost per instance: calls (Part 1: one call = one sample; ToT: real model calls), prompt / output /
+total tokens (prompt counted per generated sample); elapsed = seconds for the whole run.
+
+=== Game of 24 (100 puzzles) - score = accuracy % ===
+model                    method                       acc%   calls  prompt_tok  output_tok   total_tok  elapsed_s
+OLMo-2-0425-1B-Instruct  IO                            1.0    1.00         186          55         241          2
+OLMo-2-0425-1B-Instruct  CoT                           0.0    1.00         443         394         837         21
+OLMo-2-0425-1B-Instruct  CoT-SC k=20                   0.0   20.00        8860        8220       17080        446
+OLMo-2-0425-1B-Instruct  CoT-SC tok-matched k=18       0.0   18.00        7974        7616       15590        406
+OLMo-2-0425-1B-Instruct  ToT b=1                       0.0    7.22        6104        1958        8061        103
+OLMo-2-0425-1B-Instruct  ToT b=3                       0.0   10.80        8913        2897       11810        124
+OLMo-2-0425-1B-Instruct  ToT b=5                       0.0   13.54       11078        3611       14689        141
+Qwen3-1.7B               IO                            6.3    1.00         202          43         245          2
+Qwen3-1.7B               CoT                           8.7    1.00         488         502         990         29
+Qwen3-1.7B               CoT-SC k=20                   9.7   20.00        9760       10397       20157        598
+Qwen3-1.7B               CoT-SC tok-matched k=57       9.0   57.00       27817       29401       57217       1694
+Qwen3-1.7B               ToT b=1                       2.0   17.36       19696        4843       24539        206
+Qwen3-1.7B               ToT b=3                       2.0   30.32       34052        8354       42407        300
+Qwen3-1.7B               ToT b=5                       4.0   40.62       44948       11100       56048        378
+
+=== Mini Crosswords (20 games) - letter % and word % ===
+model                    method                     letter%  word%   calls  prompt_tok  output_tok   total_tok  elapsed_s
+OLMo-2-0425-1B-Instruct  IO                             6.8    0.2    1.00         795          33         828          1
+OLMo-2-0425-1B-Instruct  CoT                            8.8    0.3    1.00        1455         162        1617          4
+OLMo-2-0425-1B-Instruct  CoT-SC k=10                   15.7    0.7   10.00       14552        1594       16146         40
+OLMo-2-0425-1B-Instruct  CoT-SC tok-matched k=56       16.2    1.5   56.00       81494        8911       90405        222
+OLMo-2-0425-1B-Instruct  ToT DFS                       21.6    6.0   75.60       74075       16139       90214        415
+OLMo-2-0425-1B-Instruct  ToT no-backtrack              13.6    4.0   11.65       13012        3322       16333         80
+Qwen3-1.7B               IO                            17.1    1.2    1.00         796          30         826          1
+Qwen3-1.7B               CoT                           30.4    7.7    1.00        1456         182        1638          8
+Qwen3-1.7B               CoT-SC k=10                   33.1    8.8   10.00       14563        1804       16367         72
+Qwen3-1.7B               CoT-SC tok-matched k=92       33.4    9.0   92.00      133980       16452      150431        656
+Qwen3-1.7B               ToT DFS                       33.2   10.0  118.05      117930       33127      151057        976
+Qwen3-1.7B               ToT no-backtrack              30.8   13.0   13.30       14647        5445       20092        112

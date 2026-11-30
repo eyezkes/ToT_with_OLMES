@@ -1,0 +1,592 @@
+Q14 - Game of 24 failures (TEST set). Labels are AUTOMATIC (auto) and only a starting point:
+  'invents/reuses a number'  = a step uses a number that is not available, or its 'left:' list is wrong
+                              (final expression: numbers differ from the puzzle);
+  'arithmetic error'         = a op b != c inside a step (or the final expression is claimed = 24 but is not);
+  'no final answer / formatting failure' = no 'Answer:' expression (ToT: the search never reached 24);
+  'evaluator error'          = ToT only: a kept state rated 'sure' is a dead end (checked by brute force),
+                              or a correct final answer was rated 'impossible';
+  'right numbers, expression is not 24' = no error found in the step lines, the expression uses the puzzle numbers but is not 24.
+Steps checked = the first attempt (first 3 step lines before 'Answer:'); for CoT the first error step
+(1, 2 or 3) is counted over all failures; 'no step error' = the error is only in the final expression.
+Counts: IO / CoT / CoT-SC over all 3 seeds (CoT-SC: the sample that produced the vote winner);
+ToT b=5 over its single run. Examples from seed 1234. CoT-SC 'failed' = the voted answer is wrong.
+
+################ OLMo-2-0425-1B-Instruct ################
+=== IO: 297 failures ===
+  primary label (auto): invents/reuses a number: 165, arithmetic error: 98, right numbers, expression is not 24: 34
+  --- seed 1234 doc 0 puzzle 4 5 6 10   label (auto): invents/reuses a number
+      auto: invents/reuses a number - final expression uses 4 4 5 6, puzzle is 4 5 6 10
+      raw output:
+      | Answer: (4 + 5) * (6 - 4) = 9 * 2 = 18
+      | 
+      | It seems there was a misunderstanding; let's correct this by ensuring the operations are applied correctly.
+      | 
+      | **Correcting the inputs:**
+      | 
+      | 1. **Given Input: 4 4 6 8**
+      | 
+      | 
+  --- seed 1234 doc 1 puzzle 1 2 4 7   label (auto): right numbers, expression is not 24
+      auto: right numbers, expression is not 24 - final expression = -36
+      raw output:
+      | Answer: (2 + 4) * (1 - 7) = -23 (Note: The original sequence provided appears to mix numbers and text that don't directly translate to simple arithmetic operations; the example given is based on the numbers provided: 1, 2, 4, 7. Arithmetic operations were
+  --- seed 1234 doc 8 puzzle 1 3 5 9   label (auto): arithmetic error
+      auto: arithmetic error - final expression = 28, claimed 24
+      raw output:
+      | Answer: (9 + 5) * (3 - 1) = 24
+      | 
+      | Explanation: By following the arithmetic operations as outlined in the problem statement:
+      | 
+      | * First, add 9 and 5: \(9 + 5 = 14\)
+      | * Next, subtract 1 from 3: \(3 -
+
+=== CoT: 300 failures ===
+  primary label (auto): invents/reuses a number: 286, no final answer / formatting failure: 13, arithmetic error: 1
+  CoT first error step (auto, all failures): step 1: 178, step 2: 120, step 3: 1, no step error (final answer / expression): 1, no step lines: 0
+  --- seed 1234 doc 0 puzzle 4 5 6 10   label (auto): invents/reuses a number   first error step: step 2
+      auto: invents/reuses a number - step 2: uses 5 4 but only 6 9 10 are available
+      auto: invents/reuses a number - step 3: uses 1 6 but only 1 9 10 are available
+      auto: invents/reuses a number - final expression uses 4 4 6 8, puzzle is 4 5 6 10
+      raw output:
+      | Steps:
+      | 4 + 5 = 9 (left: 6 10 9)
+      | 5 - 4 = 1 (left: 1 10 9)
+      | 1 * 6 = 6 (left: 6 10 9)
+      | 10 / 5 = 2 (left: 2 10 9)
+      | Answer: (1 + 6) * (5 - 4) = 10 * 1 = 10 (not matching the provided solution, let's verify the arithmetic operations based on the steps and the final goal)
+      | 
+      | Given the solution `(4 + 8) * (6 - 4) = 12 * 2 = 24`, let's analyze the calculation:
+      | 
+      | 1. Start with the initial numbers: 4, 9, 10, 13
+      | 2. First operation: `8 + 4 = 12` (left: 9 10 12)
+      |    - Now, we have 9, 10, 12
+      | 3. Second operation: `6 - 4 = 2` (left: 2 10 12)
+      |    - Now, we have 2, 10, 12
+      | 4. Third operation: `2 * 12 = 24` (left: 24)
+      |    - This matches our target number.
+      | 
+      | However, the initial problem statement and the given output suggest that we should obtain 24 using the specific operations described, where we use two selected numbers out of the remaining ones to achieve the final target number.
+      | 
+      | ### Revisiting the provided answer: `(4 + 8) * (6 - 4) = 12 * 2 = 24`
+      | Let's break down the operations:
+      | 
+      | - First operation: `4 + 8 = 12
+      |    [... 1240 chars cut ...]
+      | sunderstanding here was in interpreting the exact requirement for utilizing exactly two numbers from the set to achieve the final number without an explicit instruction on such a requirement within the provided arithmetic sequence.
+      | 
+      | Thus, for clarity and to address the discrepancy with the provided solution and the logical expectation based on the operations described:
+      | 
+      | The consistent application of the operations `(4 + 8) * (6 - 4)` strictly yields 24 based on arithmetic:
+      | - `4 + 8 = 12`
+      | - `6 - 
+  --- seed 1234 doc 15 puzzle 3 4 6 11   label (auto): no final answer / formatting failure   first error step: step 1
+      auto: no final answer / formatting failure - no 'Answer:' expression (output hit max tokens)
+      auto: invents/reuses a number - step 1: left list 3 4 5 11 != remaining 3 4 5
+      auto: invents/reuses a number - step 2: left list 5 4 11 != remaining 3 11 20
+      auto: invents/reuses a number - step 3: uses 5 3 but only 4 5 11 are available
+      raw output:
+      | Steps:
+      | 11 - 6 = 5 (left: 3 4 5 11)
+      | 4 * 5 = 20 (left: 5 4 11)
+      | 5 / 3 = 1.6666... (round: 1.67 for next arithmetic operation; exact division is needed here)
+      | 1.6666... * 11 ≈ 17 (approximation here; exact calculation involves repeating decimals)
+      | 
+      | For exactness, let's perform the operations step by step using integers as we are allowed only two numbers at a time.
+      | 
+      | Given: 3, 4, 6, 11
+      | 
+      | 1. 11 - 6 = 5 (left: 3 4 5 11)
+      | 2. 4 * 5 = 20 (left: 5 4 11)
+      | 3. 5 / 3 ≈ 1.666... (but cannot be rounded directly, so precisely 5/3 = 1.666...)
+      | 
+      | Let's correct for precise calculation:
+      | 5 / 3 = 1.666... (which needs to be kept as a fraction or exact decimal)
+      | 
+      | Now, applying arithmetic:
+      | 1. 1.6666... * 11 ≈ 17 (rounding the fractional part to a practical integer for the final answer)
+      | 
+      | Here, it seems there was a misunderstanding in the demonstration steps leading to an approximate answer instead of the exact result of (1.67 * 11 ≈ 17). Let's correct the approach fully with exact numbers:
+      | 
+      | ### Correct Approach: (5/3) * 
+      |    [... 920 chars cut ...]
+      | rac{220}{3} = 73.\overline{3}
+      | \]
+      | 
+      | However, since we must adhere strictly to the format and indication that operations can be performed with only two numbers at a time, and recognizing the oversight in directly performing the operation with the exact fractional result and then rounding (which wasn't intended), let's correct this by recalculating the exact intermediate steps as requested:
+      | 
+      | ### Revising the Correct Approach:
+      | Given: 3, 4, 6, 11
+      | 
+      | **1. 11 - 6 = 5**
+      | **2. 4 * 5 = 20**
+      | **3. \(\frac{5}{3}
+  --- seed 1234 doc 1 puzzle 1 2 4 7   label (auto): invents/reuses a number   first error step: step 1
+      auto: invents/reuses a number - step 1: left list 2 4 11 != remaining 1 2 11
+      auto: invents/reuses a number - step 2: left list 4 11 22 != remaining 4 22
+      auto: invents/reuses a number - step 3: uses 7 2 but only 4 11 22 are available
+      auto: invents/reuses a number - final expression uses 2 4 5 7 11, puzzle is 1 2 4 7
+      raw output:
+      | Steps:
+      | 4 + 7 = 11 (left: 2 4 11)
+      | 2 * 11 = 22 (left: 4 11 22)
+      | 7 - 2 = 5 (left: 11 22 5)
+      | Answer: (4 + 7) * (2 11 5) = 24
+
+=== CoT-SC (k=20): 300 failures ===
+  primary label (auto): invents/reuses a number: 300
+  --- seed 1234 doc 0 puzzle 4 5 6 10   label (auto): invents/reuses a number   first error step: step 2
+      vote winner '(1+6)*(5-4)' (8/20 votes); any sample correct: False
+      auto: invents/reuses a number - step 2: uses 5 4 but only 6 9 10 are available
+      auto: invents/reuses a number - step 3: uses 1 6 but only 1 9 10 are available
+      auto: invents/reuses a number - final expression uses 1 4 5 6, puzzle is 4 5 6 10
+      raw output:
+      | Steps:
+      | 4 + 5 = 9 (left: 6 10 9)
+      | 5 - 4 = 1 (left: 1 10 9)
+      | 1 * 6 = 6 (left: 6 10 9)
+      | 10 / 5 = 2 (left: 2 10 9)
+      | Answer: (1 + 6) * (5 - 4) = 24
+  --- seed 1234 doc 1 puzzle 1 2 4 7   label (auto): invents/reuses a number   first error step: step 1
+      vote winner '(1+4)*(2+7)' (5/20 votes); any sample correct: False
+      auto: invents/reuses a number - step 1: left list 1 2 5 != remaining 2 5 7
+      auto: invents/reuses a number - step 2: uses 4 2 but only 1 2 5 are available
+      auto: invents/reuses a number - step 3: uses 5 7 but only 2 5 8 are available
+      auto: arithmetic error - final expression = 45, claimed 24
+      raw output:
+      | Steps:
+      | 1 + 4 = 5 (left: 1 2 5)
+      | 4 * 2 = 8 (left: 5 2 8)
+      | 5 + 7 = 12 (left: 8 2 12)
+      | Answer: (1 + 4) * (2 + 7) = 5 * 9 = 45 (wait, this doesn't add up to 24, but let's check the process again)
+      | 
+      | It seems I misunderstood the problem's requirements. Let's correct it:
+      | 
+      | Given: 1 2 4 7
+      | 
+      | **Correcting the approach:**
+      | 
+      | To solve for a number that, when formed by choosing two numbers from the remaining set {1, 2, 4, 7}, results in 24, we need to find the correct pairings.
+      | 
+      | We need to find two numbers such that their sum and multiplication yield 24. Considering the input sequence, let's try again considering the arithmetic operations but directly aiming for the correct numbers rather than improperly combining them.
+      | 
+      | **Revised Steps:**
+      | 
+      | Given: 1 2 4 7
+      | 
+      | **Correct Calculation:**
+      | 
+      | 1. **Add the two numbers:**
+      |    1 + 2 = 3
+      |    4 + 7 = 11
+      | 
+      |    But, we need to find numbers whose sum and product are both 24.
+      | 
+      | 2. **Check possible pairings:**
+      |    - If we pick 4 and 7: \(4 + 7 = 11\) (not 24)
+      |    - If we pick 2 and 4
+      |    [... 1200 chars cut ...]
+      | r in the initial attempt, specifically the misunderstanding of how to combine the numbers directly to result in 24, let’s correctly approach the problem with the understanding that we need two numbers from the set {1, 2, 4, 7} to sum to 24.
+      | 
+      | Reconsidering the arithmetic operations, let's isolate the correct approach:
+      | 
+      | 1. **Directly find the numbers that fulfill the sum requirement:**
+      |     - We need to find two numbers from {1, 2, 4, 7} that sum to 24.
+      | 
+      | The correct approach should be:
+      | - **Find the
+  --- seed 1234 doc 2 puzzle 2 5 8 11   label (auto): invents/reuses a number   first error step: step 1
+      vote winner '(11+8)*(5-2)' (9/20 votes); any sample correct: False
+      auto: invents/reuses a number - step 1: left list 5 8 10 != remaining 5 10 11
+      auto: invents/reuses a number - step 2: uses 5 2 but only 5 8 10 are available
+      auto: invents/reuses a number - step 3: left list 10 3 24 != remaining 10 24
+      auto: arithmetic error - final expression = 57, claimed 24
+      raw output:
+      | Steps:
+      | 2 + 8 = 10 (left: 5 8 10)
+      | 5 - 2 = 3 (left: 8 10 3)
+      | 8 * 3 = 24 (left: 10 3 24)
+      | Answer: (5 - 2) * (8 + 11) = 3 * 19 = 57 (not matching the answer of 24, let's verify the approach)
+      | 
+      | Upon re-evaluation, the logic seems flawed. Let's correct it:
+      | 
+      | Let's solve the problem correctly by reflecting on the constraints and correctly applying arithmetic operations.
+      | 
+      | **Given inputs:**
+      | - 2, 5, 8, 11
+      | 
+      | **Objective:**
+      | We need to obtain 24 using two numbers from these five numbers.
+      | 
+      | ### Correct Approach:
+      | Given that we need to obtain 24 using only two numbers from the list {2, 5, 8, 11}, we should think about the available operations and combinations.
+      | 
+      | ### Revisiting the constraints:
+      | - We can only choose two numbers.
+      | - The numbers must add up to 24.
+      | 
+      | Let's list down possible pairs:
+      | - (2, 18)
+      | - (5, 17)
+      | - (8, 11)
+      | - (11, 8)
+      | - (2 + 8, 5 + 11) = (10, 16)
+      | 
+      | Among these, the only pair that sums to 24 is (10, 16).
+      | 
+      | ### Verification:
+      | - 10 + 16 = 26 (not 24)
+      | 
+      | The initial attempt to directly calculate (2 + 8) 
+      |    [... 1551 chars cut ...]
+      | it. 
+      | 
+      | Upon finalizing the aim aligned with the problem constraints and correcting the steps, the intended solution should have been:
+      | 
+      | - Recognizing the directness and aligning the calculation with the stated goal without overcomplicating, we directly apply the arithmetic operations consistent with the given numbers and the goal.
+      | 
+      | However, since the direct application led to a misalignment with the provided solution (24), it indicates a need for revisiting the problem's interpretation in light of
+
+=== ToT b=5: 100 failures ===
+  primary label (auto): invents/reuses a number: 100
+  evaluator over all evaluated states (5089): dead end rated 'sure' 2175, solvable state with no sure/likely 322, correct final rated impossible 0
+  --- seed 1234 doc 0 puzzle 4 5 6 10   label (auto): invents/reuses a number
+      0 kept final answer(s)
+      auto: invents/reuses a number - step 1: left list 6 10 != remaining 6 9 10
+      auto: invents/reuses a number - step 2: left list 4 10 != remaining 4
+      auto: evaluator error - step 2: dead end (4 10) rated sure
+      auto: invents/reuses a number - step 3: left list 10 14 != remaining 14
+      auto: no final answer / formatting failure - search never reached 24 (best kept path ends at step 3, left: 10 14)
+      kept path:
+      | step 1 [step] 4 + 5 = 9 (left: 6 10)   | left: 6 10 reachable: False | eval ['impossible', 'impossible', 'impossible'] value 0.003   <- invents/reuses a number
+      | step 2 [step] 10 - 6 = 4 (left: 4 10)   | left: 4 10 reachable: False | eval ['impossible', 'impossible', 'sure'] value 20.002   <- invents/reuses a number, dead end rated sure
+      | step 3 [step] 4 + 10 = 14 (left: 10 14)   | left: 10 14 reachable: True | eval ['sure', 'sure', 'sure'] value 60   <- invents/reuses a number
+  --- seed 1234 doc 1 puzzle 1 2 4 7   label (auto): invents/reuses a number
+      0 kept final answer(s)
+      auto: invents/reuses a number - step 1: left list 8 7 4 != remaining 2 4 7
+      auto: invents/reuses a number - step 2: left list 4 != remaining 4 15
+      auto: evaluator error - step 2: dead end (4) rated sure
+      auto: invents/reuses a number - step 3: uses 4 0 but only 4 are available
+      auto: evaluator error - step 3: dead end (4) rated sure
+      auto: no final answer / formatting failure - search never reached 24 (best kept path ends at step 3, left: 4)
+      kept path:
+      | step 1 [step] 4 / 1 = 4 (left: 8 7 4)   | left: 8 7 4 reachable: True | eval ['impossible', 'sure', 'sure'] value 40.001000000000005   <- invents/reuses a number
+      | step 2 [step] 8 + 7 = 15 (left: 4)   | left: 4 reachable: False | eval ['unknown', 'sure', 'likely'] value 21   <- invents/reuses a number, dead end rated sure
+      | step 3 [step] 4 + 0 = 4 (left: 4)   | left: 4 reachable: False | eval ['unknown', 'sure', 'likely'] value 21   <- invents/reuses a number, dead end rated sure
+  --- seed 1234 doc 2 puzzle 2 5 8 11   label (auto): invents/reuses a number
+      0 kept final answer(s)
+      auto: invents/reuses a number - step 1: left list 8 10 9 != remaining 5 8 9
+      auto: invents/reuses a number - step 2: uses 9 3 but only 8 9 10 are available
+      auto: evaluator error - step 2: dead end (9 10 3) rated sure
+      auto: invents/reuses a number - step 3: uses 19 9 but only 3 9 10 are available
+      auto: evaluator error - step 3: dead end (10 3) rated sure
+      auto: no final answer / formatting failure - search never reached 24 (best kept path ends at step 3, left: 10 3)
+      kept path:
+      | step 1 [step] 11 - 2 = 9 (left: 8 10 9)   | left: 8 10 9 reachable: False | eval ['impossible', 'impossible', 'impossible'] value 0.003   <- invents/reuses a number
+      | step 2 [step] 9 / 3 = 3 (left: 9 10 3)   | left: 9 10 3 reachable: False | eval ['impossible', 'sure', 'sure'] value 40.001000000000005   <- invents/reuses a number, dead end rated sure
+      | step 3 [step] 19 - 9 = 10 (left: 10 3)   | left: 10 3 reachable: False | eval ['sure', 'impossible', 'impossible'] value 20.002000000000002   <- invents/reuses a number, dead end rated sure
+
+################ Qwen3-1.7B ################
+=== IO: 281 failures ===
+  primary label (auto): arithmetic error: 188, invents/reuses a number: 93
+  --- seed 1234 doc 0 puzzle 4 5 6 10   label (auto): invents/reuses a number
+      auto: invents/reuses a number - final expression uses 1 5 6, puzzle is 4 5 6 10
+      raw output:
+      | <think>
+      | 
+      | </think>
+      | 
+      | Answer:  
+      | $$
+      | (6 \times (5 - 1)) = 24
+      | $$
+      | 
+      | **Step-by-step explanation:**  
+      | - Start with 5 and 1: $5 - 1 = 4$  
+      | - Multiply by 6: $6 \times 4 = 24$  
+      | 
+      | 
+  --- seed 1234 doc 3 puzzle 3 4 4 13   label (auto): arithmetic error
+      auto: arithmetic error - final expression = 9, claimed 24
+      raw output:
+      | <think>
+      | 
+      | </think>
+      | 
+      | Answer: $(13 - 4) \times (4 - 3) = 24$
+  --- seed 1234 doc 1 puzzle 1 2 4 7   label (auto): invents/reuses a number
+      auto: invents/reuses a number - final expression uses 4 4 6 8, puzzle is 1 2 4 7
+      raw output:
+      | <think>
+      | 
+      | </think>
+      | 
+      | Answer: $(4 \times 6) - (8 - 4) = 24$  
+      | Or alternatively:  
+      | $(1 + 2 + 4) \times (7 - 4) = 24$  
+      | 
+      | Both are valid solutions using the numbers 1, 2, 4, 
+
+=== CoT: 274 failures ===
+  primary label (auto): invents/reuses a number: 169, arithmetic error: 75, no final answer / formatting failure: 24, right numbers, expression is not 24: 6
+  CoT first error step (auto, all failures): step 1: 39, step 2: 15, step 3: 54, no step error (final answer / expression): 158, no step lines: 8
+  --- seed 1234 doc 0 puzzle 4 5 6 10   label (auto): arithmetic error   first error step: step 3
+      auto: arithmetic error - step 3: 15 + 10 = 25 != 24
+      auto: arithmetic error - final expression = 25, claimed 24
+      raw output:
+      | <think>
+      | 
+      | </think>
+      | 
+      | Steps:
+      | 4 + 5 = 9 (left: 9 6 10)  
+      | 9 + 6 = 15 (left: 15 10)  
+      | 15 + 10 = 24 (left: 24)  
+      | Answer: (4 + 5) + (6 + 10) = 24
+      | 
+      | Final Answer:  
+      | **(4 + 5) + (6 + 10) = 24**
+  --- seed 1234 doc 3 puzzle 3 4 4 13   label (auto): invents/reuses a number   first error step: step 1
+      auto: invents/reuses a number - step 1: left list 9 4 4 != remaining 3 4 9
+      auto: invents/reuses a number - final expression uses 4 4 4 13, puzzle is 3 4 4 13
+      raw output:
+      | <think>
+      | 
+      | </think>
+      | 
+      | Steps:
+      | 13 - 4 = 9 (left: 9 4 4)
+      | 4 + 4 = 8 (left: 9 8)
+      | 9 * 8 = 72 (left: 72)
+      | 72 - 48 = 24 (left: 24)
+      | 
+      | Answer: (13 - 4) * (4 + 4) = 24
+  --- seed 1234 doc 25 puzzle 7 9 9 13   label (auto): no final answer / formatting failure   first error step: no step error (final answer / expression)
+      auto: no final answer / formatting failure - no 'Answer:' expression (output hit max tokens)
+      raw output:
+      | <think>
+      | 
+      | </think>
+      | 
+      | Steps:
+      | 13 - 9 = 4 (left: 4 7 9)
+      | 9 - 4 = 5 (left: 5 7)
+      | 7 * 5 = 35 (left: 35)
+      | 35 - 7 = 28 (left: 28)
+      | 28 - 9 = 19 (left: 19)
+      | 19 + 4 = 23 (left: 23)
+      | 23 + 7 = 30 (left: 30)
+      | 30 - 9 = 21 (left: 21)
+      | 21 + 4 = 25 (left: 25)
+      | 25 - 7 = 18 (left: 18)
+      | 18 + 9 = 27 (left: 27)
+      | 27 - 4 = 23 (left: 23)
+      | 23 + 7 = 30 (left: 30)
+      | 30 - 9 = 21 (left: 21)
+      | 21 + 4 = 25 (left: 25)
+      | 25 - 7 = 18 (left: 18)
+      | 18 + 9 = 27 (left: 27)
+      | 27 - 4 = 23 (left: 23)
+      | 23 + 7 = 30 (left: 30)
+      | 30 - 9 = 21 (left: 21)
+      | 21 + 4 = 25 (left: 25)
+      | 25 - 7 = 18 (left: 18)
+      | 18 + 9 = 27 (left: 27)
+      | 27 - 4 = 23 (left: 23)
+      | 23 + 7 = 30 (left: 30)
+      | 30 - 9 = 21 (left: 21)
+      | 21 + 4 = 25 (left: 25)
+      | 25 - 7 = 18 (left: 18)
+      | 18 + 9 = 27 (left: 27)
+      | 27 - 4 = 23 (left: 23)
+      | 23 + 7 = 30 (left: 30)
+      | 30 - 9 = 21 (left: 21)
+      | 21 + 4 = 25 (left: 25)
+      | 25 - 7 = 18 (left: 18)
+      | 18 + 9 = 27 (left: 27)
+      | 27 - 4 = 23 (left: 23)
+      | 23 + 7 = 30 (left: 30)
+      | 30 - 9 = 21 (left: 21)
+      | 21 + 4 = 25 (left: 25)
+      | 25 - 7 = 18 (left: 18)
+      | 18 + 9 = 27 (left: 27)
+      | 27 - 4 = 23 (left: 23)
+      | 23 + 7 = 30 (left: 30)
+      | 30 - 9 = 21 (left: 21)
+      | 21 + 4 = 25 (left: 25)
+      | 25 - 7 = 18 (left: 18)
+      | 18 + 9 = 27 (left: 27)
+      | 27 - 4 = 23 (left: 23)
+      | 
+
+=== CoT-SC (k=20): 271 failures ===
+  primary label (auto): invents/reuses a number: 154, arithmetic error: 110, right numbers, expression is not 24: 7
+  --- seed 1234 doc 0 puzzle 4 5 6 10   label (auto): arithmetic error   first error step: step 3
+      vote winner '10+4+5+6' (15/20 votes); any sample correct: True
+      auto: arithmetic error - step 3: 15 + 10 = 25 != 24
+      auto: arithmetic error - final expression = 25, claimed 24
+      raw output:
+      | <think>
+      | 
+      | </think>
+      | 
+      | Steps:
+      | 4 + 5 = 9 (left: 9 6 10)  
+      | 9 + 6 = 15 (left: 15 10)  
+      | 15 + 10 = 24 (left: 24)  
+      | Answer: (4 + 5) + (6 + 10) = 24
+      | 
+      | Final Answer:  
+      | **(4 + 5) + (6 + 10) = 24**
+  --- seed 1234 doc 3 puzzle 3 4 4 13   label (auto): invents/reuses a number   first error step: step 1
+      vote winner '(13-4)*(4+4)' (13/20 votes); any sample correct: False
+      auto: invents/reuses a number - step 1: left list 9 4 4 != remaining 3 4 9
+      auto: invents/reuses a number - final expression uses 4 4 4 13, puzzle is 3 4 4 13
+      raw output:
+      | <think>
+      | 
+      | </think>
+      | 
+      | Steps:
+      | 13 - 4 = 9 (left: 9 4 4)
+      | 4 + 4 = 8 (left: 9 8)
+      | 9 * 8 = 72 (left: 72)
+      | 72 - 48 = 24 (left: 24)
+      | 
+      | Answer: (13 - 4) * (4 + 4) = 24
+  --- seed 1234 doc 16 puzzle 2 4 8 9   label (auto): right numbers, expression is not 24   first error step: no step error (final answer / expression)
+      vote winner '(2+4)*(8+9)' (2/20 votes); any sample correct: True
+      auto: right numbers, expression is not 24 - final expression = 102
+      raw output:
+      | <think>
+      | 
+      | </think>
+      | 
+      | Steps:
+      | 2 + 4 = 6 (left: 6 8 9)  
+      | 6 + 8 = 14 (left: 14 9)  
+      | 14 - 9 = 5 (left: 5)  
+      | Wait — this doesn't work. Let's try another path.
+      | 
+      | Alternative steps:
+      | 8 - 9 = -1 (left: 2 4 -1)  
+      | 2 + 4 = 6 (left: 6 -1)  
+      | 6 * (-1) = -6 (left: -6)  
+      | This also doesn't work.
+      | 
+      | Let's try a valid path:
+      | 
+      | Steps:
+      | 8 - 9 = -1 (left: 2 4 -1)  
+      | 2 + 4 = 6 (left: 6 -1)  
+      | 6 * (-1) = -6 (left: -6)  
+      | Still not 24.
+      | 
+      | Let's try this valid path:
+      | 
+      | Steps:
+      | 2 + 4 = 6 (left: 6 8 9)  
+      | 6 + 8 = 14 (left: 14 9)  
+      | 14 + 9 = 23 (left: 23)  
+      | Nope.
+      | 
+      | Another valid path:
+      | Steps:
+      | 8 + 9 = 17 (left: 2 4 17)  
+      | 2 + 4 = 6 (left: 6 17)  
+      | 6 * 17 = 102 (left: 102)  
+      | Nope.
+      | 
+      | Try this valid path:
+      | Steps:
+      | 8 + 9 = 17 (left: 2 4 17)  
+      | 2 + 4 = 6 (left: 6 17)  
+      | 6 * 17 = 102 (left: 102)  
+      | Nope.
+      | 
+      | Let's try this valid path:
+      | 
+      | **Correct Answer:**
+      | 
+      | $$
+      | (8 + 9) \times (2 + 4) = 17 \times 6 = 102 \quad \text{Nope}  
+      | $$
+      | 
+      | **Correct path:**
+      | 
+      | Steps:
+      | 8 + 9 = 17 (left: 2 4 17)  
+      | 2 + 4 = 6 (left: 6 17)  
+      | 6 × 17 = 102 (left: 102)  
+      | Nope.
+      | 
+      | Let's try this va
+      |    [... 27 chars cut ...]
+      | 
+      | (8 + 9) \times (2 + 4) = 17 \times 6 = 102 \quad \text{Nope}
+      | $$
+      | 
+      | **Correct path:**
+      | 
+      | Steps:
+      | 8 + 9 = 17 (left: 2 4 17)  
+      | 2 + 4 = 6 (left: 6 17)  
+      | 6 × 17 = 102 (left: 102)  
+      | Nope.
+      | 
+      | **Final Correct Answer:**
+      | 
+      | $$
+      | (8 + 9) \times (2 + 4) = 17 \times 6 = 102 \quad \text{Nope}
+      | $$
+      | 
+      | **Correct Answer (final):**  
+      | $$
+      | (8 + 9) \times (2 + 4) = 17 \times 6 = 102 \quad \text{Nope}
+      | $$
+      | 
+      | **Correct Answer: (8 + 9) × (2 + 4) = 102** — not 24.
+      | 
+      | Wait! Let's try this:
+      | 
+      | **Correct Answer:**
+      | 
+      | $$
+      | (8 + 9) \times (2 + 4) = 1
+
+=== ToT b=5: 96 failures ===
+  primary label (auto): invents/reuses a number: 96
+  evaluator over all evaluated states (9523): dead end rated 'sure' 431, solvable state with no sure/likely 366, correct final rated impossible 3
+  --- seed 1234 doc 0 puzzle 4 5 6 10   label (auto): invents/reuses a number
+      2 kept final answer(s)
+      auto: invents/reuses a number - step 1: left list 5 9 10 != remaining 5 10 10
+      auto: invents/reuses a number - final expression uses 4 5 6 9, puzzle is 4 5 6 10
+      kept path:
+      | step 1 [step] 6 + 4 = 10 (left: 5 9 10)   | left: 5 9 10 reachable: True | eval ['sure', 'unknown', 'sure'] value 40   <- invents/reuses a number
+      | step 2 [step] 5 + 9 = 14 (left: 10 14)   | left: 10 14 reachable: True | eval ['sure', 'sure', 'sure'] value 60
+      | step 3 [step] 10 + 14 = 24 (left: 24)   | left: 24 reachable: True | eval ['sure', 'sure', 'sure'] value 60
+      | step 4 [final] Answer: (6 + 4) + (5 + 9) = 24
+      | 
+      | Final Answer:  
+      | **(6 + 4) + (5 + 9) = 24**   | left: None reachable: None | eval ['impossible', 'impossible', 'impossible'] value 0.003
+  --- seed 1234 doc 1 puzzle 1 2 4 7   label (auto): invents/reuses a number
+      2 kept final answer(s)
+      auto: invents/reuses a number - step 1: left list 1 3 6 != remaining 1 6 7
+      auto: invents/reuses a number - step 2: left list 6 18 != remaining 1 18
+      auto: invents/reuses a number - final expression uses 2 3 4 6, puzzle is 1 2 4 7
+      kept path:
+      | step 1 [step] 2 + 4 = 6 (left: 1 3 6)   | left: 1 3 6 reachable: True | eval ['impossible', 'likely', 'sure'] value 21.001   <- invents/reuses a number
+      | step 2 [step] 3 * 6 = 18 (left: 6 18)   | left: 6 18 reachable: True | eval ['sure', 'sure', 'sure'] value 60   <- invents/reuses a number
+      | step 3 [step] 6 + 18 = 24 (left: 24)   | left: 24 reachable: True | eval ['sure', 'sure', 'sure'] value 60
+      | step 4 [final] Answer: (2 + 4) * (3) + 6 = 24
+      | 
+      | Final Answer: $(2 + 4) * 3 + 6 = 24$   | left: None reachable: None | eval ['impossible', 'impossible', 'impossible'] value 0.003
+  --- seed 1234 doc 2 puzzle 2 5 8 11   label (auto): invents/reuses a number
+      0 kept final answer(s)
+      auto: invents/reuses a number - step 1: left list 2 3 8 11 != remaining 3 8 11
+      auto: invents/reuses a number - step 2: uses 6 3 but only 2 3 8 11 are available
+      auto: invents/reuses a number - step 3: left list 2 3 4 != remaining 4 6
+      auto: no final answer / formatting failure - search never reached 24 (best kept path ends at step 3, left: 2 3 4)
+      kept path:
+      | step 1 [step] 5 - 2 = 3 (left: 2 3 8 11)   | left: 2 3 8 11 reachable: True | eval ['unknown', 'unknown', 'sure'] value 20   <- invents/reuses a number
+      | step 2 [step] 6 / 3 = 2 (left: 2 6 6)   | left: 2 6 6 reachable: True | eval ['sure', 'sure', 'sure'] value 60   <- invents/reuses a number
+      | step 3 [step] 6 - 2 = 4 (left: 2 3 4)   | left: 2 3 4 reachable: True | eval ['sure', 'sure', 'sure'] value 60   <- invents/reuses a number

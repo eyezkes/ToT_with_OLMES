@@ -1,0 +1,32 @@
+Q11 - PoT vs ToT vs CoT / CoT-SC on the same 20 Game24 test puzzles (Qwen3-1.7B).
+acc = submitted answer correct (CoT-SC: majority vote; 'any_correct' = oracle, analysis only).
+tokens / calls / passes are per puzzle; one call = one generated sample; prompt tokens count the full
+prompt of every sample. train fwd/bwd = training forward / backward passes per sequence (PoT only:
+old + ref + policy forwards). elapsed = seconds per puzzle; Parts 1-2 ran batched in vLLM over all
+puzzles, PoT runs one puzzle at a time in HF transformers with training, so elapsed is NOT a fair
+speed comparison (tokens are).
+
+method                                  acc %   gen tok  prompt tok   calls train fwd train bwd  train tok elapsed s
+----------------------------------------------------------------------------------------------------------------------
+CoT                                       5.0       502         488     1.0       0.0       0.0          0       0.3
+CoT-SC k=20 (majority)                   15.0    11,226       9,755    20.0       0.0       0.0          0       6.0
+CoT-SC k=20 any_correct (oracle)         45.0    11,226       9,755    20.0       0.0       0.0          0       6.0
+ToT b=1                                   5.0     6,349      26,329    22.8       0.0       0.0          0       2.1
+ToT b=3                                   5.0     9,441      39,701    35.4       0.0       0.0          0       3.0
+ToT b=5                                   5.0    12,862      54,060    48.6       0.0       0.0          0       3.8
+PoT no update (G=5 x 4 rounds)           40.0     8,559       7,803    16.0       0.0       0.0          0     145.6
+PoT GRPO (G=5 x 4 rounds)                50.0     8,849       7,681    15.8      48.8      29.2     53,022     157.8
+
+elapsed notes:
+  CoT                                    run time / 100 puzzles (vLLM batch)
+  CoT-SC k=20 (majority)                 run time / 100 puzzles (vLLM batch)
+  CoT-SC k=20 any_correct (oracle)       run time / 100 puzzles (vLLM batch)
+  ToT b=1                                run time / 100 puzzles (vLLM batch)
+  ToT b=3                                run time / 100 puzzles (vLLM batch)
+  ToT b=5                                run time / 100 puzzles (vLLM batch)
+  PoT no update (G=5 x 4 rounds)         measured per instance (HF generate + training, L4)
+  PoT GRPO (G=5 x 4 rounds)              measured per instance (HF generate + training, L4)
+
+PoT round-1 accuracy (some of the G round-1 samples correct; equal in both PoT runs):
+  PoT no update (G=5 x 4 rounds)         15.0%
+  PoT GRPO (G=5 x 4 rounds)              15.0%

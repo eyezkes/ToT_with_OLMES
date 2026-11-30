@@ -1,0 +1,26 @@
+Q18 - token-matched k for CoT-SC
+k = max(1, round(ToT tokens per instance / tokens per CoT sample))   (round half up)
+  tokens per CoT sample   = mean over 3 seeds and all instances of (context_tokens + num_tokens) of the CoT runs
+  ToT tokens per instance = (prompt + output tokens of all model calls) / instances (game24_tot_b5, crosswords_tot_dfs; cache hits = 0)
+Prompt tokens count once per generated sample on both sides.
+
+OLMo-2-0425-1B-Instruct / game24
+  CoT tokens per sample   = 836.9   (300 samples; seed1234=849.6, seed42=795.2, seed7=865.9)
+  ToT (game24_tot_b5): prompt 11078.1 + output 3611.1 = 14689.2 tokens per instance  (13.54 calls per instance, 100 instances; equals metrics.json cost: True)
+  k = max(1, round(14689.2 / 836.9)) = max(1, round(17.55)) = 18
+
+OLMo-2-0425-1B-Instruct / mini_crosswords
+  CoT tokens per sample   = 1617.3   (60 samples; seed1234=1612.1, seed42=1619.8, seed7=1620.0)
+  ToT (crosswords_tot_dfs): prompt 74074.6 + output 16139.1 = 90213.8 tokens per instance  (75.60 calls per instance, 20 instances; equals metrics.json cost: True)
+  k = max(1, round(90213.8 / 1617.3)) = max(1, round(55.78)) = 56
+
+Qwen3-1.7B / game24
+  CoT tokens per sample   = 990.3   (300 samples; seed1234=977.4, seed42=990.7, seed7=1002.7)
+  ToT (game24_tot_b5): prompt 44947.7 + output 11100.3 = 56048.1 tokens per instance  (40.62 calls per instance, 100 instances; equals metrics.json cost: True)
+  k = max(1, round(56048.1 / 990.3)) = max(1, round(56.60)) = 57
+
+Qwen3-1.7B / mini_crosswords
+  CoT tokens per sample   = 1638.2   (60 samples; seed1234=1646.8, seed42=1628.7, seed7=1639.2)
+  ToT (crosswords_tot_dfs): prompt 117929.9 + output 33126.8 = 151056.6 tokens per instance  (118.05 calls per instance, 20 instances; equals metrics.json cost: True)
+  k = max(1, round(151056.6 / 1638.2)) = max(1, round(92.21)) = 92
+

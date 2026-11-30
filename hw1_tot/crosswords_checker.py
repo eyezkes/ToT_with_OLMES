@@ -1,4 +1,5 @@
-# Eylül Keskin - 343078025
+# Student ID: 343078025
+# Name: Eylül Keskin
 
 # letter = correct cells / 25, word = correct words / 10, game = whole grid correct
 
@@ -13,7 +14,7 @@ def extract_crossword_board(output: str):
         R I L L E
         O L E I N
         ...
-    Takes the first 5 non-empty lines after 'Output:', the first 5 letters of each line
+    Takes the first 5 non-empty lines after 'Output:', the first 5 letters (or '_') of each line
     (with or without spaces). Missing letters/rows are filled with '_'.
     """
     if not output:
@@ -24,7 +25,8 @@ def extract_crossword_board(output: str):
     lines = [l for l in parts[-1].strip().split("\n") if l.strip()][:5]
     board = []
     for i in range(5):
-        letters = re.findall(r"[A-Za-z]", lines[i])[:5] if i < len(lines) else []
+        # "_" counts as an (empty) cell so partial ToT boards keep their positions
+        letters = re.findall(r"[A-Za-z_]", lines[i])[:5] if i < len(lines) else []
         board += [c.upper() for c in letters] + ["_"] * (5 - len(letters))
     return board
 

@@ -1,0 +1,901 @@
+Q15 - DFS traces of Mini Crosswords games (ToT DFS, TEST set, seed 1234), from nodes.jsonl.
+Per step: proposed candidates (CORRECT = equals the gold word of that slot), the visited state, each
+evaluator call (clue with the current letters -> label; compared with the gold word), and whether the
+state was pruned, kept or ended. A BACKTRACK line marks a return to an earlier state.
+Bottleneck (auto): generator = on boards still consistent with gold no correct word was proposed;
+evaluator = a correct word was pruned, or (leaving a gold-consistent board) a wrong word was kept
+although a correct candidate had been proposed. Counted only where the search leaves the gold path,
+so later wrong words on an already wrong board are not blamed again. Evaluator details are printed
+for gold-consistent and pruned states; other states show only the labels. Counts / verdict = auto.
+
+=== OLMo-2-0425-1B-Instruct ===
+All 20 games: visited 964, backtracks 483, pruned 75, correct word pruned 0, wrong word kept 23, generator misses 13 / 25 proposal steps on gold-consistent boards, evaluator calls: 2 false 'impossible', 1133 missed wrong letters
+Evaluator labels over all games: impossible: 78, maybe: 91, sure: 1340, unknown: 6089
+Bottleneck over all games (auto): evaluator
+
+--- game 5 (gold AREFY/REVIE/IGALA/SEDER/ETERN) ---
+visited 10, backtracks 4, pruned 1, stop: exhausted; output ROSIN/WINCH/_____/MATZO/_____ -> letter 0% word 0%; oracle word 0%
+  [propose @ node 0, depth 0] candidates: h1. rosin (1), h4. matzo (1)
+      GENERATOR MISS: no candidate equals a gold word (board still consistent with gold)
+  visit 0: node 1 (parent 0, depth 1) h1. rosin  [score 1]  gold h1=AREFY -> wrong; board consistent with gold: no
+      board ROSIN/_____/_____/_____/_____
+      eval h1 "To dry up: r o s i n" -> unknown (gold AREFY)
+      -> kept, expand   <- wrong word kept (no correct candidate proposed: generator)
+  [propose @ node 1, depth 1] candidates: h2. winch (1.2), v1. rises (1), h4. matzo (0.7), v3. elude (0.6), v1. groom (0.5), v5. crave (0.5), ... (8 total)
+      (board already contains a wrong letter)
+  visit 1: node 2 (parent 1, depth 2) h2. winch  [score 1.2]  gold h2=REVIE -> wrong; board consistent with gold: no
+      board ROSIN/WINCH/_____/_____/_____
+      eval v3 "To elude: s n _ _ _" -> sure (gold EVADE)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letter 3 is _ _ _ _. Based on the given constraints, the only possible wo
+      evals: h1=unknown, h2=unknown, v1=unknown, v2=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 2, depth 2] candidates: v3. evade (0.5), h4. matzo (0.2), v3. elude (0.2), v4. clerk (0.1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v3. evade
+  visit 2: node 3 (parent 2, depth 3) h4. matzo  [score 0.2]  gold h4=SEDER -> wrong; board consistent with gold: no
+      board ROSIN/WINCH/_____/MATZO/_____
+      eval h4 "A Passover meal: m a t z o" -> sure (gold SEDER)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letters 1, 2, 3, 4, and 5 are m, a, t, z, and o respectively. Some possib
+      evals: h1=unknown, h2=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 3, depth 3] candidates: NONE
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v3. elude, v4. clerk
+  << BACKTRACK: back to node 1 (depth 1), next candidate
+  visit 3: node 4 (parent 1, depth 2) v1. rises  [score 1]  gold v1=ARISE -> wrong; board consistent with gold: no
+      board ROSIN/I____/S____/E____/S____
+      evals: h1=unknown, v1=unknown
+      -> kept, expand
+  [propose @ node 4, depth 2] candidates: h4. seder (1), v3. elude (1), v4. clerk (1), v5. crave (1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): h4. seder, v3. elude, v4. clerk, v5. crave
+  << BACKTRACK: back to node 1 (depth 1), next candidate
+  visit 4: node 5 (parent 1, depth 2) h4. matzo  [score 0.7]  gold h4=SEDER -> wrong; board consistent with gold: no
+      board ROSIN/_____/_____/MATZO/_____
+      eval h4 "A Passover meal: m a t z o" -> sure (gold SEDER)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letters 1, 2, 3, 4, and 5 are m, a, t, z, and o respectively. Some possib
+      evals: h1=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 5, depth 2] candidates: v4. filer (1), v5. crave (1), h2. bandy (0.2), v3. elude (0.2), v1. perme (0.2), v4. clerk (0.2)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v4. filer, v5. crave
+  visit 5: node 6 (parent 5, depth 3) h2. bandy  [score 0.2]  gold h2=REVIE -> wrong; board consistent with gold: no
+      board ROSIN/BANDY/_____/MATZO/_____
+      eval h4 "A Passover meal: m a t z o" -> sure (gold SEDER)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letters 1, 2, 3, 4, and 5 are m, a, t, z, and o respectively. Some possib
+      evals: h1=unknown, h2=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 6, depth 3] candidates: NONE
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v3. elude, v1. perme, v4. clerk, v3. elude, v1. groom, v5. crave
+  << BACKTRACK: back to node 0 (depth 0), next candidate
+  visit 6: node 7 (parent 0, depth 1) h4. matzo  [score 1]  gold h4=SEDER -> wrong; board consistent with gold: no
+      board _____/_____/_____/MATZO/_____
+      eval h4 "A Passover meal: m a t z o" -> sure (gold SEDER)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letters 1, 2, 3, 4, and 5 are m, a, t, z, and o respectively. Some possib
+      -> kept, expand   <- wrong word kept (no correct candidate proposed: generator)
+  [propose @ node 7, depth 1] candidates: v3. elude (1), v5. crave (1), h1. dried (1), h2. outdo (0.2), v3. evade (0.2), v4. clerk (0.2)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v3. elude, v5. crave
+  visit 7: node 8 (parent 7, depth 2) h1. dried  [score 1]  gold h1=AREFY -> wrong; board consistent with gold: no
+      board DRIED/_____/_____/MATZO/_____
+      eval h1 "To dry up: d r i e d" -> unknown (gold AREFY)
+      eval h4 "A Passover meal: m a t z o" -> sure (gold SEDER)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letters 1, 2, 3, 4, and 5 are m, a, t, z, and o respectively. Some possib
+      eval v1 "To ascend; to get up; to come up: d _ _ m _" -> unknown (gold ARISE)
+      eval v2 "To regain: r _ _ a _" -> unknown (gold REGET)
+      eval v3 "To elude: i _ _ t _" -> impossible (gold EVADE)
+           output: The letter constraints are: 5 letters, letter 1 is i, letter 2 is _, letter 3 is t, and letter 4 is _ There is
+      eval v4 "One who files: e _ _ z _" -> sure (gold FILER)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letter 1 is e, letter 2 is _ , letter 3 is z. The word "one" fits the let
+      eval v5 "To crave: d _ _ o _" -> unknown (gold YEARN)
+      -> PRUNED (impossible: v3); pruning correct: the new word is wrong
+  << BACKTRACK: back to node 7 (depth 1), next candidate
+  visit 8: node 9 (parent 7, depth 2) h2. outdo  [score 0.2]  gold h2=REVIE -> wrong; board consistent with gold: no
+      board _____/OUTDO/_____/MATZO/_____
+      eval h4 "A Passover meal: m a t z o" -> sure (gold SEDER)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letters 1, 2, 3, 4, and 5 are m, a, t, z, and o respectively. Some possib
+      eval v5 "To crave: _ o _ o _" -> sure (gold YEARN)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letter 1 is o, letter 3 is o, letter 5 is o. Here are some words that fit
+      evals: h2=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown
+      -> kept, expand
+  [propose @ node 9, depth 2] candidates: h1. apple (1), v4. clerk (1), v3. elude (0.2), v5. crave (0.1)
+      (board already contains a wrong letter)
+  visit 9: node 10 (parent 9, depth 3) h1. apple  [score 1]  gold h1=AREFY -> wrong; board consistent with gold: no
+      board APPLE/OUTDO/_____/MATZO/_____
+      eval h4 "A Passover meal: m a t z o" -> sure (gold SEDER)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letters 1, 2, 3, 4, and 5 are m, a, t, z, and o respectively. Some possib
+      evals: h1=unknown, h2=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 10, depth 3] candidates: NONE
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v4. clerk, v3. elude, v5. crave, v3. evade, v4. clerk
+  SUMMARY game 5: correct word pruned 0, wrong word kept 0, generator misses 1 / 1, false 'impossible' 0, missed wrong letters 10; labels impossible 1, sure 10, unknown 45 -> bottleneck (auto): generator
+
+--- game 75 (gold KESAR/INTRO/ATIMY/NAVEL/GLEDE) ---
+visited 14, backtracks 3, pruned 1, stop: exhausted; output APPLE/_____/ACORN/NAVEL/_____ -> letter 24% word 10%; oracle word 20%
+  [propose @ node 0, depth 0] candidates: v1. horse (1), h4. navel (1)
+      correct candidates proposed: h4. navel
+  visit 0: node 1 (parent 0, depth 1) v1. horse  [score 1]  gold v1=KIANG -> wrong; board consistent with gold: no
+      board H____/O____/R____/S____/E____
+      eval v1 "A Tibetan wild horse: h o r s e" -> unknown (gold KIANG)
+      -> kept, expand   <- wrong word kept although a correct candidate was proposed (evaluator did not prune)
+  [propose @ node 1, depth 1] candidates: h1. apple (3)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): h1. apple
+  << BACKTRACK: back to node 0 (depth 0), next candidate
+  visit 1: node 2 (parent 0, depth 1) h4. navel  [score 1]  gold h4=NAVEL -> CORRECT; board consistent with gold: yes
+      board _____/_____/_____/NAVEL/_____
+      eval h4 "The belly button, which Adam and Eve might not have had: n a v e l" -> unknown (gold NAVEL)
+           output: * The five-letter word 'navel' meets the constraints perfectly as it has 5 letters and starts with 'na' fulfil
+      -> kept, expand
+  [propose @ node 2, depth 1] candidates: h3. acorn (2), v4. armed (2), h1. henry (1), v1. nerva (1), v3. spoof (1), v5. flish (1), ... (9 total)
+      correct candidates proposed: v4. armed
+  visit 2: node 3 (parent 2, depth 2) h3. acorn  [score 2]  gold h3=ATIMY -> wrong; board consistent with gold: no
+      board _____/_____/ACORN/NAVEL/_____
+      eval h3 "Public disgrace: a c o r n" -> unknown (gold ATIMY)
+      eval h4 "The belly button, which Adam and Eve might not have had: n a v e l" -> unknown (gold NAVEL)
+      eval v1 "A Tibetan wild horse: _ _ a n _" -> unknown (gold KIANG)
+      eval v2 "Anatomically on the inside: _ _ c a _" -> unknown (gold ENTAL)
+      eval v3 "To stew; to stuff up; floating dust: _ _ o v _" -> unknown (gold STIVE)
+      eval v4 "Equipped; having arms: _ _ r e _" -> unknown (gold ARMED)
+      eval v5 "To rile; to salt fish: _ _ n l _" -> sure (gold ROYLE)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letter 1 is _ (blank), letter 2 is n, letter 3 is l. Possible words that 
+      -> kept, expand   <- wrong word kept although a correct candidate was proposed (evaluator did not prune)
+  [propose @ node 3, depth 2] candidates: h1. apple (1), v1. panda (1), v4. armed (1)
+      (board already contains a wrong letter)
+  visit 3: node 4 (parent 3, depth 3) h1. apple  [score 1]  gold h1=KESAR -> wrong; board consistent with gold: no
+      board APPLE/_____/ACORN/NAVEL/_____
+      eval h1 "The Kaiser: a p p l e" -> impossible (gold KESAR)
+           output: The letter constraint is: 5 letters, letter 1 is a, letter 2 is p, letter 3 is l, letter 4 is e. The word "Kai
+      eval h3 "Public disgrace: a c o r n" -> unknown (gold ATIMY)
+      eval h4 "The belly button, which Adam and Eve might not have had: n a v e l" -> unknown (gold NAVEL)
+      eval v1 "A Tibetan wild horse: a _ a n _" -> unknown (gold KIANG)
+      eval v2 "Anatomically on the inside: p _ c a _" -> unknown (gold ENTAL)
+      eval v3 "To stew; to stuff up; floating dust: p _ o v _" -> unknown (gold STIVE)
+      eval v4 "Equipped; having arms: l _ r e _" -> unknown (gold ARMED)
+      eval v5 "To rile; to salt fish: e _ n l _" -> unknown (gold ROYLE)
+      -> PRUNED (impossible: h1); pruning correct: the new word is wrong
+      skipped (conflict / step limit): v1. panda, v4. armed
+  << BACKTRACK: back to node 2 (depth 1), next candidate
+  visit 4: node 5 (parent 2, depth 2) v4. armed  [score 2]  gold v4=ARMED -> CORRECT; board consistent with gold: yes
+      board ___A_/___R_/___M_/NAVEL/___D_
+      eval h4 "The belly button, which Adam and Eve might not have had: n a v e l" -> unknown (gold NAVEL)
+           output: * The five-letter word 'navel' meets the constraints perfectly as it has 5 letters and starts with 'na' fulfil
+      eval v4 "Equipped; having arms: a r m e d" -> sure (gold ARMED)
+      -> kept, expand
+  [propose @ node 5, depth 2] candidates: h1. apple (4.3), v2. inner (0.5), h3. plume (0.2), v1. panda (0.1)
+      GENERATOR MISS: no candidate equals a gold word (board still consistent with gold)
+      skipped (conflict / step limit): h1. apple, v2. inner
+  visit 5: node 6 (parent 5, depth 3) h3. plume  [score 0.2]  gold h3=ATIMY -> wrong; board consistent with gold: no
+      board ___A_/___R_/PLUME/NAVEL/___D_
+      eval h3 "Public disgrace: p l u m e" -> unknown (gold ATIMY)
+      eval h4 "The belly button, which Adam and Eve might not have had: n a v e l" -> unknown (gold NAVEL)
+      eval v1 "A Tibetan wild horse: _ _ p n _" -> unknown (gold KIANG)
+      eval v2 "Anatomically on the inside: _ _ l a _" -> unknown (gold ENTAL)
+      eval v3 "To stew; to stuff up; floating dust: _ _ u v _" -> sure (gold STIVE)   <- evaluator missed a wrong letter
+           output: The letter constraint is: 5 letters, letter 1 is t, letter 2 is s, letter 3 is u, letter 4 is v. Possible word
+      eval v4 "Equipped; having arms: a r m e d" -> sure (gold ARMED)
+      eval v5 "To rile; to salt fish: _ _ e l _" -> sure (gold ROYLE)   <- evaluator missed a wrong letter
+           output: The five-letter word "exasperate" fits the constraints: it is five letters long, and letter 1 (a) is not e, bu
+      -> kept, expand   <- wrong word kept (no correct candidate proposed: generator)
+  [propose @ node 6, depth 3] candidates: h1. apple (5.7), v3. grime (2), h5. apple (1), v5. apple (1), h2. ember (1), h5. otter (1), ... (9 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): h1. apple, v3. grime, h5. apple, v5. apple, h2. ember, h5. otter, v2. skull, v2. apple, v2. liver, v1. panda
+  << BACKTRACK: back to node 2 (depth 1), next candidate
+  visit 6: node 7 (parent 2, depth 2) h1. henry  [score 1]  gold h1=KESAR -> wrong; board consistent with gold: no
+      board HENRY/_____/_____/NAVEL/_____
+      eval h1 "The Kaiser: h e n r y" -> unknown (gold KESAR)
+      eval h4 "The belly button, which Adam and Eve might not have had: n a v e l" -> unknown (gold NAVEL)
+      eval v1 "A Tibetan wild horse: h _ _ n _" -> unknown (gold KIANG)
+      eval v2 "Anatomically on the inside: e _ _ a _" -> unknown (gold ENTAL)
+      eval v3 "To stew; to stuff up; floating dust: n _ _ v _" -> unknown (gold STIVE)
+      eval v4 "Equipped; having arms: r _ _ e _" -> unknown (gold ARMED)
+      eval v5 "To rile; to salt fish: y _ _ l _" -> unknown (gold ROYLE)
+      -> kept, expand   <- wrong word kept although a correct candidate was proposed (evaluator did not prune)
+  [propose @ node 7, depth 2] candidates: v4. armed (1), h1. henry (1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v4. armed
+  visit 7: node 8 (parent 7, depth 3) h1. henry  [score 1]  gold h1=KESAR -> wrong; board consistent with gold: no
+      board HENRY/_____/_____/NAVEL/_____
+      evals: h1=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 8, depth 3] candidates: v4. armed (1), h1. henry (1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v4. armed
+  visit 8: node 9 (parent 8, depth 4) h1. henry  [score 1]  gold h1=KESAR -> wrong; board consistent with gold: no
+      board HENRY/_____/_____/NAVEL/_____
+      evals: h1=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 9, depth 4] candidates: v4. armed (1), h1. henry (1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v4. armed
+  visit 9: node 10 (parent 9, depth 5) h1. henry  [score 1]  gold h1=KESAR -> wrong; board consistent with gold: no
+      board HENRY/_____/_____/NAVEL/_____
+      evals: h1=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 10, depth 5] candidates: v4. armed (1), h1. henry (1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v4. armed
+  visit 10: node 11 (parent 10, depth 6) h1. henry  [score 1]  gold h1=KESAR -> wrong; board consistent with gold: no
+      board HENRY/_____/_____/NAVEL/_____
+      evals: h1=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 11, depth 6] candidates: v4. armed (1), h1. henry (1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v4. armed
+  visit 11: node 12 (parent 11, depth 7) h1. henry  [score 1]  gold h1=KESAR -> wrong; board consistent with gold: no
+      board HENRY/_____/_____/NAVEL/_____
+      evals: h1=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 12, depth 7] candidates: v4. armed (1), h1. henry (1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v4. armed
+  visit 12: node 13 (parent 12, depth 8) h1. henry  [score 1]  gold h1=KESAR -> wrong; board consistent with gold: no
+      board HENRY/_____/_____/NAVEL/_____
+      evals: h1=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 13, depth 8] candidates: v4. armed (1), h1. henry (1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v4. armed
+  visit 13: node 14 (parent 13, depth 9) h1. henry  [score 1]  gold h1=KESAR -> wrong; board consistent with gold: no
+      board HENRY/_____/_____/NAVEL/_____
+      evals: h1=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 14, depth 9] candidates: v4. armed (1), h1. henry (1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v4. armed, h1. henry, v1. nerva, v3. spoof, v5. flish
+  SUMMARY game 75: correct word pruned 0, wrong word kept 3, generator misses 1 / 3, false 'impossible' 0, missed wrong letters 3; labels impossible 1, sure 5, unknown 76 -> bottleneck (auto): evaluator
+
+=== Qwen3-1.7B ===
+All 20 games: visited 1334, backtracks 736, pruned 114, correct word pruned 1, wrong word kept 86, generator misses 17 / 104 proposal steps on gold-consistent boards, evaluator calls: 1 false 'impossible', 1 missed wrong letters
+Evaluator labels over all games: impossible: 147, maybe: 1, unknown: 10202
+Bottleneck over all games (auto): evaluator
+
+--- game 25 (gold CHESE/REBIA/ULLET/SLIVE/HOSER) ---
+visited 62, backtracks 34, pruned 10, stop: exhausted; output ELECT/CROWN/EAGLE/SLIDE/HOSER -> letter 40% word 10%; oracle word 30%
+  [propose @ node 0, depth 0] candidates: h3. eagle (4), v2. hello (4), v3. iblis (4), v5. eater (4), v1. crush (3), h1. elect (2), ... (9 total)
+      correct candidates proposed: v2. hello, v5. eater, v1. crush, v4. sieve, h5. hoser
+  visit 0: node 1 (parent 0, depth 1) h3. eagle  [score 4]  gold h3=ULLET -> wrong; board consistent with gold: no
+      board _____/_____/EAGLE/_____/_____
+      eval h3 "A European owl: e a g l e" -> unknown (gold ULLET)
+      -> kept, expand   <- wrong word kept although a correct candidate was proposed (evaluator did not prune)
+  [propose @ node 1, depth 1] candidates: h4. slide (8), v2. hello (8), v5. eater (8), v3. iblis (6), h1. elect (5), h5. hoser (4.2), ... (16 total)
+      (board already contains a wrong letter)
+  visit 1: node 2 (parent 1, depth 2) h4. slide  [score 8]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board _____/_____/EAGLE/SLIDE/_____
+      evals: h3=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 2, depth 2] candidates: h5. hoser (7), v2. hello (7), v5. eater (7), h1. elect (6), v4. sieve (6), v1. tense (1), ... (9 total)
+      (board already contains a wrong letter)
+  visit 2: node 3 (parent 2, depth 3) h5. hoser  [score 7]  gold h5=HOSER -> CORRECT; board consistent with gold: no
+      board _____/_____/EAGLE/SLIDE/HOSER
+      evals: h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 3, depth 3] candidates: v5. eater (8), v4. sieve (7), h1. elect (4.2), v2. hello (4), v3. iblis (4), v1. crush (3), ... (11 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v5. eater, v4. sieve
+  visit 3: node 4 (parent 3, depth 4) h1. elect  [score 4.2]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELECT/_____/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 4, depth 4] candidates: v2. hello (5), v4. sieve (5), v5. eater (5), v3. iblis (3), v3. shayk (1), v1. crush (1), ... (7 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v2. hello, v4. sieve, v5. eater, v3. iblis, v3. shayk, v1. crush
+  visit 4: node 5 (parent 4, depth 5) h2. crown  [score 1]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board ELECT/CROWN/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v2. hello, v3. iblis, v1. crush, v3. shayk
+  << BACKTRACK: back to node 3 (depth 3), next candidate
+  visit 5: node 6 (parent 3, depth 4) h2. penny  [score 1]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board _____/PENNY/EAGLE/SLIDE/HOSER
+      evals: h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 6, depth 4] candidates: h1. elect (1.2), h1. honor (1), v1. penny (1), v2. hello (1), v5. eater (1), h1. eleph (0.6)
+      (board already contains a wrong letter)
+  visit 6: node 7 (parent 6, depth 5) h1. elect  [score 1.2]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELECT/PENNY/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+  << BACKTRACK: back to node 6 (depth 4), next candidate
+  visit 7: node 8 (parent 6, depth 5) h1. honor  [score 1]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board HONOR/PENNY/EAGLE/SLIDE/HOSER
+      eval h1 "To choose: h o n o r" -> unknown (gold CHESE)
+      eval h2 "A coin: p e n n y" -> unknown (gold REBIA)
+      eval h3 "A European owl: e a g l e" -> unknown (gold ULLET)
+      eval h4 "To slide; to skulk: s l i d e" -> unknown (gold SLIVE)
+      eval h5 "One who uses a hose; a good guy: h o s e r" -> unknown (gold HOSER)
+      eval v1 "To subdue; to crumple; a hidden romantic attraction: h p e s h" -> impossible (gold CRUSH)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is p, letter 3 is e, letter 4 is s, letter 5 is h
+      eval v2 "A greeting: o e a l o" -> impossible (gold HELLO)
+           output: The letter constraint is: 5 letters, letter 1 is o, letter 2 is e, letter 3 is a, letter 4 is l, letter 5 is o
+      eval v3 "The Islamic name for Satan: n n g i s" -> unknown (gold EBLIS)
+      eval v4 "To sift: o n l d e" -> impossible (gold SIEVE)
+           output: The letter constraint is: 5 letters, letter 1 is o, letter 2 is n, letter 3 is l, letter 4 is d, letter 5 is e
+      eval v5 "One who eats: r y e e r" -> unknown (gold EATER)
+      -> PRUNED (impossible: v1, v2, v4); pruning correct: the new word is wrong
+      skipped (conflict / step limit): v1. penny, v2. hello, v5. eater
+  << BACKTRACK: back to node 6 (depth 4), next candidate
+  visit 8: node 9 (parent 6, depth 5) h1. eleph  [score 0.6000000000000001]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELEPH/PENNY/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v1. crude, v1. shame
+  << BACKTRACK: back to node 3 (depth 3), next candidate
+  visit 9: node 10 (parent 3, depth 4) h1. eleph  [score 0.2]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELEPH/_____/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 10, depth 4] candidates: v2. hello (5), v4. sieve (5), v5. eater (5), v3. irish (2), v3. iblis (2)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v2. hello, v4. sieve, v5. eater, v3. irish, v3. iblis, v2. hello, v5. eater
+  << BACKTRACK: back to node 2 (depth 2), next candidate
+  visit 10: node 11 (parent 2, depth 3) h1. elect  [score 6]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELECT/_____/EAGLE/SLIDE/_____
+      eval h1 "To choose: e l e c t" -> unknown (gold CHESE)
+      eval h3 "A European owl: e a g l e" -> unknown (gold ULLET)
+      eval h4 "To slide; to skulk: s l i d e" -> unknown (gold SLIVE)
+      eval v1 "To subdue; to crumple; a hidden romantic attraction: e _ e s _" -> unknown (gold CRUSH)
+      eval v2 "A greeting: l _ a l _" -> impossible (gold HELLO)
+           output: The letter constraint is: 5 letters, letter 1 is l, letter 3 is a, letter 4 is l. **Possible word: "hello"** -
+      eval v3 "The Islamic name for Satan: e _ g i _" -> unknown (gold EBLIS)
+      eval v4 "To sift: c _ l d _" -> unknown (gold SIEVE)
+      eval v5 "One who eats: t _ e e _" -> unknown (gold EATER)
+      -> PRUNED (impossible: v2); pruning correct: the new word is wrong
+      skipped (conflict / step limit): v4. sieve, v1. tense, v3. iblis, v4. split, v1. domes, v2. hello, v5. eater, v3. iblis
+  << BACKTRACK: back to node 1 (depth 1), next candidate
+  visit 11: node 12 (parent 1, depth 2) h1. elect  [score 5]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELECT/_____/EAGLE/_____/_____
+      evals: h1=unknown, h3=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 12, depth 2] candidates: h4. slide (8), v2. hello (8), v4. sieve (8), v5. eater (8), v3. iblis (7), h5. hoser (5.2), ... (7 total)
+      (board already contains a wrong letter)
+  visit 12: node 13 (parent 12, depth 3) h4. slide  [score 8]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board ELECT/_____/EAGLE/SLIDE/_____
+      eval h1 "To choose: e l e c t" -> unknown (gold CHESE)
+      eval h3 "A European owl: e a g l e" -> unknown (gold ULLET)
+      eval h4 "To slide; to skulk: s l i d e" -> unknown (gold SLIVE)
+      eval v1 "To subdue; to crumple; a hidden romantic attraction: e _ e s _" -> unknown (gold CRUSH)
+      eval v2 "A greeting: l _ a l _" -> impossible (gold HELLO)
+           output: The letter constraint is: 5 letters, letter 1 is l, letter 3 is a, letter 4 is l. **Possible word: "hello"** -
+      eval v3 "The Islamic name for Satan: e _ g i _" -> unknown (gold EBLIS)
+      eval v4 "To sift: c _ l d _" -> unknown (gold SIEVE)
+      eval v5 "One who eats: t _ e e _" -> unknown (gold EATER)
+      -> PRUNED (impossible: v2); pruning correct: the new word is wrong
+      skipped (conflict / step limit): v2. hello, v4. sieve, v5. eater, v3. iblis
+  << BACKTRACK: back to node 12 (depth 2), next candidate
+  visit 13: node 14 (parent 12, depth 3) h5. hoser  [score 5.2]  gold h5=HOSER -> CORRECT; board consistent with gold: no
+      board ELECT/_____/EAGLE/_____/HOSER
+      evals: h1=unknown, h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 14, depth 3] candidates: h4. slide (8), v2. hello (8), v4. sieve (8), v5. eater (8), v3. iblis (3), h2. crown (2), ... (11 total)
+      (board already contains a wrong letter)
+  visit 14: node 15 (parent 14, depth 4) h4. slide  [score 8]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board ELECT/_____/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 15, depth 4] candidates: v2. hello (5), v4. sieve (5), v5. eater (5), v3. iblis (3), v3. shayk (1), v1. crush (1), ... (7 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v2. hello, v4. sieve, v5. eater, v3. iblis, v3. shayk, v1. crush
+  visit 15: node 16 (parent 15, depth 5) h2. crown  [score 1]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board ELECT/CROWN/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v2. hello, v4. sieve, v5. eater, v3. iblis
+  << BACKTRACK: back to node 14 (depth 3), next candidate
+  visit 16: node 17 (parent 14, depth 4) h2. crown  [score 2]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board ELECT/CROWN/EAGLE/_____/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 17, depth 4] candidates: h4. slide (8), v2. hello (8), v5. eater (8), v3. iblis (6), v4. sieve (5)
+      (board already contains a wrong letter)
+  visit 17: node 18 (parent 17, depth 5) h4. slide  [score 8]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board ELECT/CROWN/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v2. hello, v5. eater, v3. iblis, v4. sieve, v1. crush, v1. crumb, v1. earth
+  << BACKTRACK: back to node 14 (depth 3), next candidate
+  visit 18: node 19 (parent 14, depth 4) h2. penny  [score 1]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board ELECT/PENNY/EAGLE/_____/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 19, depth 4] candidates: h4. slide (7), v2. hello (7), v5. eater (7), v4. sieve (6), v3. iblis (4), v3. jahan (1), ... (7 total)
+      (board already contains a wrong letter)
+  visit 19: node 20 (parent 19, depth 5) h4. slide  [score 7]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board ELECT/PENNY/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v2. hello, v5. eater, v4. sieve, v3. iblis, v3. jahan, v3. angel
+  << BACKTRACK: back to node 12 (depth 2), next candidate
+  visit 20: node 21 (parent 12, depth 3) h2. halve  [score 0.4]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board ELECT/HALVE/EAGLE/_____/_____
+      evals: h1=unknown, h2=unknown, h3=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 21, depth 3] candidates: h5. hoser (7), v2. hello (7), v5. eater (7), h4. slide (6), v4. sieve (2), h4. slink (2), ... (12 total)
+      (board already contains a wrong letter)
+  visit 21: node 22 (parent 21, depth 4) h5. hoser  [score 7]  gold h5=HOSER -> CORRECT; board consistent with gold: no
+      board ELECT/HALVE/EAGLE/_____/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 22, depth 4] candidates: v2. hello (8), v5. eater (8), h4. slide (7), v4. sieve (5), v3. angel (3), v3. abdul (1), ... (12 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v2. hello, v5. eater
+  visit 22: node 23 (parent 22, depth 5) h4. slide  [score 7]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board ELECT/HALVE/EAGLE/SLIDE/HOSER
+      eval h1 "To choose: e l e c t" -> unknown (gold CHESE)
+      eval h2 "A coin: h a l v e" -> unknown (gold REBIA)
+      eval h3 "A European owl: e a g l e" -> unknown (gold ULLET)
+      eval h4 "To slide; to skulk: s l i d e" -> unknown (gold SLIVE)
+      eval h5 "One who uses a hose; a good guy: h o s e r" -> unknown (gold HOSER)
+      eval v1 "To subdue; to crumple; a hidden romantic attraction: e h e s h" -> impossible (gold CRUSH)
+           output: The letter constraint is: 5 letters, letter 1 is e, letter 2 is h, letter 3 is e, letter 4 is s, letter 5 is h
+      eval v2 "A greeting: l a a l o" -> unknown (gold HELLO)
+      eval v3 "The Islamic name for Satan: e l g i s" -> unknown (gold EBLIS)
+      eval v4 "To sift: c v l d e" -> unknown (gold SIEVE)
+      eval v5 "One who eats: t e e e r" -> unknown (gold EATER)
+      -> PRUNED (impossible: v1); pruning correct: the new word is wrong
+      skipped (conflict / step limit): v4. sieve, v3. angel, v3. abdul, v1. crush, v3. salah, v3. islam, v3. sinai, v3. azzal, v1. haras, v2. hello, v5. eater
+  << BACKTRACK: back to node 21 (depth 3), next candidate
+  visit 23: node 24 (parent 21, depth 4) h4. slide  [score 6]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board ELECT/HALVE/EAGLE/SLIDE/_____
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 24, depth 4] candidates: NONE
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v4. sieve
+  << BACKTRACK: back to node 21 (depth 3), next candidate
+  visit 24: node 25 (parent 21, depth 4) h4. slink  [score 2]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board ELECT/HALVE/EAGLE/SLINK/_____
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 25, depth 4] candidates: NONE
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v3. devil, v3. antar, v3. angel, v1. cried, v3. talib, v3. iblis
+  << BACKTRACK: back to node 1 (depth 1), next candidate
+  visit 25: node 26 (parent 1, depth 2) h5. hoser  [score 4.2]  gold h5=HOSER -> CORRECT; board consistent with gold: no
+      board _____/_____/EAGLE/_____/HOSER
+      evals: h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 26, depth 2] candidates: h4. slide (8), v2. hello (8), v4. sieve (8), v5. eater (8), h1. elect (7), v3. iblis (2), ... (13 total)
+      (board already contains a wrong letter)
+  visit 26: node 27 (parent 26, depth 3) h4. slide  [score 8]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board _____/_____/EAGLE/SLIDE/HOSER
+      evals: h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 27, depth 3] candidates: v5. eater (8), v4. sieve (7), h1. elect (4.2), v2. hello (4), v3. iblis (4), v1. crush (3), ... (11 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v5. eater, v4. sieve
+  visit 27: node 28 (parent 27, depth 4) h1. elect  [score 4.2]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELECT/_____/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 28, depth 4] candidates: v2. hello (5), v4. sieve (5), v5. eater (5), v3. iblis (3), v3. shayk (1), v1. crush (1), ... (7 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v2. hello, v4. sieve, v5. eater, v3. iblis, v3. shayk, v1. crush
+  visit 28: node 29 (parent 28, depth 5) h2. crown  [score 1]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board ELECT/CROWN/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v2. hello, v3. iblis, v1. crush, v3. shayk
+  << BACKTRACK: back to node 27 (depth 3), next candidate
+  visit 29: node 30 (parent 27, depth 4) h2. penny  [score 1]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board _____/PENNY/EAGLE/SLIDE/HOSER
+      evals: h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 30, depth 4] candidates: h1. elect (1.2), h1. honor (1), v1. penny (1), v2. hello (1), v5. eater (1), h1. eleph (0.6)
+      (board already contains a wrong letter)
+  visit 30: node 31 (parent 30, depth 5) h1. elect  [score 1.2]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELECT/PENNY/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+  << BACKTRACK: back to node 30 (depth 4), next candidate
+  visit 31: node 32 (parent 30, depth 5) h1. honor  [score 1]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board HONOR/PENNY/EAGLE/SLIDE/HOSER
+      eval h1 "To choose: h o n o r" -> unknown (gold CHESE)
+      eval h2 "A coin: p e n n y" -> unknown (gold REBIA)
+      eval h3 "A European owl: e a g l e" -> unknown (gold ULLET)
+      eval h4 "To slide; to skulk: s l i d e" -> unknown (gold SLIVE)
+      eval h5 "One who uses a hose; a good guy: h o s e r" -> unknown (gold HOSER)
+      eval v1 "To subdue; to crumple; a hidden romantic attraction: h p e s h" -> impossible (gold CRUSH)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is p, letter 3 is e, letter 4 is s, letter 5 is h
+      eval v2 "A greeting: o e a l o" -> impossible (gold HELLO)
+           output: The letter constraint is: 5 letters, letter 1 is o, letter 2 is e, letter 3 is a, letter 4 is l, letter 5 is o
+      eval v3 "The Islamic name for Satan: n n g i s" -> unknown (gold EBLIS)
+      eval v4 "To sift: o n l d e" -> impossible (gold SIEVE)
+           output: The letter constraint is: 5 letters, letter 1 is o, letter 2 is n, letter 3 is l, letter 4 is d, letter 5 is e
+      eval v5 "One who eats: r y e e r" -> unknown (gold EATER)
+      -> PRUNED (impossible: v1, v2, v4); pruning correct: the new word is wrong
+      skipped (conflict / step limit): v1. penny, v2. hello, v5. eater
+  << BACKTRACK: back to node 30 (depth 4), next candidate
+  visit 32: node 33 (parent 30, depth 5) h1. eleph  [score 0.6000000000000001]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELEPH/PENNY/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v1. crude, v1. shame
+  << BACKTRACK: back to node 27 (depth 3), next candidate
+  visit 33: node 34 (parent 27, depth 4) h1. eleph  [score 0.2]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELEPH/_____/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 34, depth 4] candidates: v2. hello (5), v4. sieve (5), v5. eater (5), v3. irish (2), v3. iblis (2)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v2. hello, v4. sieve, v5. eater, v3. irish, v3. iblis, v2. hello, v4. sieve, v5. eater
+  << BACKTRACK: back to node 26 (depth 2), next candidate
+  visit 34: node 35 (parent 26, depth 3) h1. elect  [score 7]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELECT/_____/EAGLE/_____/HOSER
+      evals: h1=unknown, h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 35, depth 3] candidates: h4. slide (8), v2. hello (8), v4. sieve (8), v5. eater (8), v3. iblis (3), h2. crown (2), ... (11 total)
+      (board already contains a wrong letter)
+  visit 35: node 36 (parent 35, depth 4) h4. slide  [score 8]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board ELECT/_____/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 36, depth 4] candidates: v2. hello (5), v4. sieve (5), v5. eater (5), v3. iblis (3), v3. shayk (1), v1. crush (1), ... (7 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v2. hello, v4. sieve, v5. eater, v3. iblis, v3. shayk, v1. crush
+  visit 36: node 37 (parent 36, depth 5) h2. crown  [score 1]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board ELECT/CROWN/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v2. hello, v4. sieve, v5. eater, v3. iblis
+  << BACKTRACK: back to node 35 (depth 3), next candidate
+  visit 37: node 38 (parent 35, depth 4) h2. crown  [score 2]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board ELECT/CROWN/EAGLE/_____/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 38, depth 4] candidates: h4. slide (8), v2. hello (8), v5. eater (8), v3. iblis (6), v4. sieve (5)
+      (board already contains a wrong letter)
+  visit 38: node 39 (parent 38, depth 5) h4. slide  [score 8]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board ELECT/CROWN/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v2. hello, v5. eater, v3. iblis, v4. sieve, v1. crush, v1. crumb, v1. earth
+  << BACKTRACK: back to node 35 (depth 3), next candidate
+  visit 39: node 40 (parent 35, depth 4) h2. penny  [score 1]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board ELECT/PENNY/EAGLE/_____/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 40, depth 4] candidates: h4. slide (7), v2. hello (7), v5. eater (7), v4. sieve (6), v3. iblis (4), v3. jahan (1), ... (7 total)
+      (board already contains a wrong letter)
+  visit 40: node 41 (parent 40, depth 5) h4. slide  [score 7]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board ELECT/PENNY/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v2. hello, v5. eater, v4. sieve, v3. iblis, v3. jahan, v3. angel, v3. iblis, v1. tenet
+  << BACKTRACK: back to node 26 (depth 2), next candidate
+  visit 41: node 42 (parent 26, depth 3) h2. penny  [score 1]  gold h2=REBIA -> wrong; board consistent with gold: no
+      board _____/PENNY/EAGLE/_____/HOSER
+      evals: h2=unknown, h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 42, depth 3] candidates: v2. hello (6), v5. eater (6), h4. slide (4), v4. sieve (3), v3. iblis (2), h1. honor (1), ... (13 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v2. hello, v5. eater
+  visit 42: node 43 (parent 42, depth 4) h4. slide  [score 4]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board _____/PENNY/EAGLE/SLIDE/HOSER
+      evals: h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 43, depth 4] candidates: h1. elect (1.2), h1. honor (1), v1. penny (1), v2. hello (1), v5. eater (1), h1. eleph (0.6)
+      (board already contains a wrong letter)
+  visit 43: node 44 (parent 43, depth 5) h1. elect  [score 1.2]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELECT/PENNY/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+  << BACKTRACK: back to node 43 (depth 4), next candidate
+  visit 44: node 45 (parent 43, depth 5) h1. honor  [score 1]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board HONOR/PENNY/EAGLE/SLIDE/HOSER
+      eval h1 "To choose: h o n o r" -> unknown (gold CHESE)
+      eval h2 "A coin: p e n n y" -> unknown (gold REBIA)
+      eval h3 "A European owl: e a g l e" -> unknown (gold ULLET)
+      eval h4 "To slide; to skulk: s l i d e" -> unknown (gold SLIVE)
+      eval h5 "One who uses a hose; a good guy: h o s e r" -> unknown (gold HOSER)
+      eval v1 "To subdue; to crumple; a hidden romantic attraction: h p e s h" -> impossible (gold CRUSH)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is p, letter 3 is e, letter 4 is s, letter 5 is h
+      eval v2 "A greeting: o e a l o" -> impossible (gold HELLO)
+           output: The letter constraint is: 5 letters, letter 1 is o, letter 2 is e, letter 3 is a, letter 4 is l, letter 5 is o
+      eval v3 "The Islamic name for Satan: n n g i s" -> unknown (gold EBLIS)
+      eval v4 "To sift: o n l d e" -> impossible (gold SIEVE)
+           output: The letter constraint is: 5 letters, letter 1 is o, letter 2 is n, letter 3 is l, letter 4 is d, letter 5 is e
+      eval v5 "One who eats: r y e e r" -> unknown (gold EATER)
+      -> PRUNED (impossible: v1, v2, v4); pruning correct: the new word is wrong
+      skipped (conflict / step limit): v1. penny, v2. hello, v5. eater
+  << BACKTRACK: back to node 43 (depth 4), next candidate
+  visit 45: node 46 (parent 43, depth 5) h1. eleph  [score 0.6000000000000001]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELEPH/PENNY/EAGLE/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v4. sieve, v3. iblis
+  << BACKTRACK: back to node 42 (depth 3), next candidate
+  visit 46: node 47 (parent 42, depth 4) h1. honor  [score 1]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board HONOR/PENNY/EAGLE/_____/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 47, depth 4] candidates: h4. slide (8), v2. hello (5), v4. sieve (5), v5. eater (5), v3. iblis (1)
+      (board already contains a wrong letter)
+  visit 47: node 48 (parent 47, depth 5) h4. slide  [score 8]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board HONOR/PENNY/EAGLE/SLIDE/HOSER
+      eval h1 "To choose: h o n o r" -> unknown (gold CHESE)
+      eval h2 "A coin: p e n n y" -> unknown (gold REBIA)
+      eval h3 "A European owl: e a g l e" -> unknown (gold ULLET)
+      eval h4 "To slide; to skulk: s l i d e" -> unknown (gold SLIVE)
+      eval h5 "One who uses a hose; a good guy: h o s e r" -> unknown (gold HOSER)
+      eval v1 "To subdue; to crumple; a hidden romantic attraction: h p e s h" -> impossible (gold CRUSH)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is p, letter 3 is e, letter 4 is s, letter 5 is h
+      eval v2 "A greeting: o e a l o" -> impossible (gold HELLO)
+           output: The letter constraint is: 5 letters, letter 1 is o, letter 2 is e, letter 3 is a, letter 4 is l, letter 5 is o
+      eval v3 "The Islamic name for Satan: n n g i s" -> unknown (gold EBLIS)
+      eval v4 "To sift: o n l d e" -> impossible (gold SIEVE)
+           output: The letter constraint is: 5 letters, letter 1 is o, letter 2 is n, letter 3 is l, letter 4 is d, letter 5 is e
+      eval v5 "One who eats: r y e e r" -> unknown (gold EATER)
+      -> PRUNED (impossible: v1, v2, v4); pruning correct: the new word is wrong
+      skipped (conflict / step limit): v2. hello, v4. sieve, v5. eater, v3. iblis
+  << BACKTRACK: back to node 42 (depth 3), next candidate
+  visit 48: node 49 (parent 42, depth 4) h4. slink  [score 1]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board _____/PENNY/EAGLE/SLINK/HOSER
+      evals: h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 49, depth 4] candidates: v1. penny (2), h1. eleph (1), h1. hitch (1), v2. hello (1), v3. angel (1), v5. eater (1), ... (8 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v1. penny
+  visit 49: node 50 (parent 49, depth 5) h1. eleph  [score 1.0]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELEPH/PENNY/EAGLE/SLINK/HOSER
+      eval h1 "To choose: e l e p h" -> unknown (gold CHESE)
+      eval h2 "A coin: p e n n y" -> unknown (gold REBIA)
+      eval h3 "A European owl: e a g l e" -> unknown (gold ULLET)
+      eval h4 "To slide; to skulk: s l i n k" -> unknown (gold SLIVE)
+      eval h5 "One who uses a hose; a good guy: h o s e r" -> unknown (gold HOSER)
+      eval v1 "To subdue; to crumple; a hidden romantic attraction: e p e s h" -> unknown (gold CRUSH)
+      eval v2 "A greeting: l e a l o" -> unknown (gold HELLO)
+      eval v3 "The Islamic name for Satan: e n g i s" -> unknown (gold EBLIS)
+      eval v4 "To sift: p n l n e" -> unknown (gold SIEVE)
+      eval v5 "One who eats: h y e k r" -> impossible (gold EATER)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is y, letter 3 is e, letter 4 is k, letter 5 is r
+      -> PRUNED (impossible: v5); pruning correct: the new word is wrong
+  << BACKTRACK: back to node 49 (depth 4), next candidate
+  visit 50: node 51 (parent 49, depth 5) h1. hitch  [score 1]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board HITCH/PENNY/EAGLE/SLINK/HOSER
+      eval h1 "To choose: h i t c h" -> unknown (gold CHESE)
+      eval h2 "A coin: p e n n y" -> unknown (gold REBIA)
+      eval h3 "A European owl: e a g l e" -> unknown (gold ULLET)
+      eval h4 "To slide; to skulk: s l i n k" -> unknown (gold SLIVE)
+      eval h5 "One who uses a hose; a good guy: h o s e r" -> unknown (gold HOSER)
+      eval v1 "To subdue; to crumple; a hidden romantic attraction: h p e s h" -> impossible (gold CRUSH)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is p, letter 3 is e, letter 4 is s, letter 5 is h
+      eval v2 "A greeting: i e a l o" -> impossible (gold HELLO)
+           output: The letter constraint is: 5 letters, letters 1-5 are i, e, a, l, o. **Possible word: "hello"** - h e l l o → n
+      eval v3 "The Islamic name for Satan: t n g i s" -> impossible (gold EBLIS)
+           output: - The word is **"tinagi"** (a rare name, not commonly used in Islamic contexts). - The word **"tinagi"** is no
+      eval v4 "To sift: c n l n e" -> unknown (gold SIEVE)
+      eval v5 "One who eats: h y e k r" -> impossible (gold EATER)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is y, letter 3 is e, letter 4 is k, letter 5 is r
+      -> PRUNED (impossible: v1, v2, v3, v5); pruning correct: the new word is wrong
+      skipped (conflict / step limit): v2. hello, v3. angel, v5. eater, v4. silne
+  << BACKTRACK: back to node 49 (depth 4), next candidate
+  visit 51: node 52 (parent 49, depth 5) h1. elect  [score 0.2]  gold h1=CHESE -> wrong; board consistent with gold: no
+      board ELECT/PENNY/EAGLE/SLINK/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> all 10 words filled (branch ends)
+      skipped (conflict / step limit): v1. crush, v1. tamed, v1. tamer, v4. sieve
+  << BACKTRACK: back to node 0 (depth 0), next candidate
+  visit 52: node 53 (parent 0, depth 1) v2. hello  [score 4]  gold v2=HELLO -> CORRECT; board consistent with gold: yes
+      board _H___/_E___/_L___/_L___/_O___
+      eval v2 "A greeting: h e l l o" -> unknown (gold HELLO)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is e, letter 3 is l, letter 4 is l, letter 5 is o
+      -> kept, expand
+  [propose @ node 53, depth 1] candidates: h1. horse (7), v5. eater (5), v3. iblis (4), h4. lapse (3), h5. hoser (2), h3. eagle (2), ... (14 total)
+      correct candidates proposed: v5. eater, h5. hoser, v4. sieve, v1. crush
+      skipped (conflict / step limit): h1. horse
+  visit 53: node 54 (parent 53, depth 2) v5. eater  [score 5]  gold v5=EATER -> CORRECT; board consistent with gold: yes
+      board _H__E/_E__A/_L__T/_L__E/_O__R
+      eval h1 "To choose: _ h _ _ e" -> unknown (gold CHESE)
+           output: The letter constraint is: 5 letters, letter 2 is h, letter 4 is _, letter 5 is e. Some possible words that mea
+      eval h2 "A coin: _ e _ _ a" -> unknown (gold REBIA)
+           output: The letter constraint is: 5 letters, letter 2 is e, letter 4 is _, letter 5 is a. **Possible words:** - **Dime
+      eval h3 "A European owl: _ l _ _ t" -> unknown (gold ULLET)
+           output: The letter constraint is: 5 letters, letter 2 is l, letter 4 is _, letter 5 is t. Some possible words that mea
+      eval h4 "To slide; to skulk: _ l _ _ e" -> unknown (gold SLIVE)
+           output: The letter constraint is: 5 letters, letter 2 is l, letter 4 is _, and letter 5 is e. ### Step-by-step analysi
+      eval h5 "One who uses a hose; a good guy: _ o _ _ r" -> unknown (gold HOSER)
+           output: The letter constraint is: 5 letters, letter 2 is o, letter 4 is _, letter 5 is r. Some possible words that mea
+      eval v2 "A greeting: h e l l o" -> unknown (gold HELLO)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is e, letter 3 is l, letter 4 is l, letter 5 is o
+      eval v5 "One who eats: e a t e r" -> unknown (gold EATER)
+           output: The letter constraint is: 5 letters, letter 1 is e, letter 2 is a, letter 3 is t, letter 4 is e, letter 5 is r
+      -> kept, expand
+  [propose @ node 54, depth 2] candidates: NONE
+      GENERATOR MISS: no candidate equals a gold word (board still consistent with gold)
+  << BACKTRACK: back to node 53 (depth 1), next candidate
+  visit 54: node 55 (parent 53, depth 2) v3. iblis  [score 4]  gold v3=EBLIS -> wrong; board consistent with gold: no
+      board _HI__/_EB__/_LL__/_LI__/_OS__
+      eval h1 "To choose: _ h i _ _" -> unknown (gold CHESE)
+      eval h2 "A coin: _ e b _ _" -> unknown (gold REBIA)
+      eval h3 "A European owl: _ l l _ _" -> unknown (gold ULLET)
+      eval h4 "To slide; to skulk: _ l i _ _" -> unknown (gold SLIVE)
+      eval h5 "One who uses a hose; a good guy: _ o s _ _" -> unknown (gold HOSER)
+      eval v2 "A greeting: h e l l o" -> unknown (gold HELLO)
+      eval v3 "The Islamic name for Satan: i b l i s" -> unknown (gold EBLIS)
+      -> kept, expand   <- wrong word kept although a correct candidate was proposed (evaluator did not prune)
+  [propose @ node 55, depth 2] candidates: NONE
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): h4. lapse
+  << BACKTRACK: back to node 53 (depth 1), next candidate
+  visit 55: node 56 (parent 53, depth 2) h5. hoser  [score 2]  gold h5=HOSER -> CORRECT; board consistent with gold: yes
+      board _H___/_E___/_L___/_L___/HOSER
+      eval h5 "One who uses a hose; a good guy: h o s e r" -> unknown (gold HOSER)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is o, letter 3 is s, letter 4 is e, letter 5 is r
+      eval v2 "A greeting: h e l l o" -> unknown (gold HELLO)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is e, letter 3 is l, letter 4 is l, letter 5 is o
+      -> kept, expand
+  [propose @ node 56, depth 2] candidates: v5. eater (6), h4. slide (5), v4. sieve (5), v1. horse (3), h1. horse (3), h3. eagle (1), ... (14 total)
+      correct candidates proposed: v5. eater, v4. sieve, v1. crush, v2. hello
+  visit 56: node 57 (parent 56, depth 3) v5. eater  [score 6]  gold v5=EATER -> CORRECT; board consistent with gold: yes
+      board _H__E/_E__A/_L__T/_L__E/HOSER
+      eval h1 "To choose: _ h _ _ e" -> unknown (gold CHESE)
+           output: The letter constraint is: 5 letters, letter 2 is h, letter 4 is _, letter 5 is e. Some possible words that mea
+      eval h2 "A coin: _ e _ _ a" -> unknown (gold REBIA)
+           output: The letter constraint is: 5 letters, letter 2 is e, letter 4 is _, letter 5 is a. **Possible words:** - **Dime
+      eval h3 "A European owl: _ l _ _ t" -> unknown (gold ULLET)
+           output: The letter constraint is: 5 letters, letter 2 is l, letter 4 is _, letter 5 is t. Some possible words that mea
+      eval h4 "To slide; to skulk: _ l _ _ e" -> unknown (gold SLIVE)
+           output: The letter constraint is: 5 letters, letter 2 is l, letter 4 is _, and letter 5 is e. ### Step-by-step analysi
+      eval h5 "One who uses a hose; a good guy: h o s e r" -> unknown (gold HOSER)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is o, letter 3 is s, letter 4 is e, letter 5 is r
+      eval v2 "A greeting: h e l l o" -> unknown (gold HELLO)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is e, letter 3 is l, letter 4 is l, letter 5 is o
+      eval v5 "One who eats: e a t e r" -> unknown (gold EATER)
+           output: The letter constraint is: 5 letters, letter 1 is e, letter 2 is a, letter 3 is t, letter 4 is e, letter 5 is r
+      -> kept, expand
+  [propose @ node 57, depth 3] candidates: NONE
+      GENERATOR MISS: no candidate equals a gold word (board still consistent with gold)
+  << BACKTRACK: back to node 56 (depth 2), next candidate
+  visit 57: node 58 (parent 56, depth 3) h4. slide  [score 5]  gold h4=SLIVE -> wrong; board consistent with gold: no
+      board _H___/_E___/_L___/SLIDE/HOSER
+      eval h4 "To slide; to skulk: s l i d e" -> unknown (gold SLIVE)
+      eval h5 "One who uses a hose; a good guy: h o s e r" -> unknown (gold HOSER)
+      eval v1 "To subdue; to crumple; a hidden romantic attraction: _ _ _ s h" -> unknown (gold CRUSH)
+      eval v2 "A greeting: h e l l o" -> unknown (gold HELLO)
+      eval v3 "The Islamic name for Satan: _ _ _ i s" -> unknown (gold EBLIS)
+      eval v4 "To sift: _ _ _ d e" -> unknown (gold SIEVE)
+      eval v5 "One who eats: _ _ _ e r" -> unknown (gold EATER)
+      -> kept, expand   <- wrong word kept although a correct candidate was proposed (evaluator did not prune)
+  [propose @ node 58, depth 3] candidates: v1. shame (3), h3. eagle (2.2), h1. horse (2), v5. eater (2), v3. iblis (1), h2. eleph (0.3), ... (10 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v1. shame, h3. eagle, h1. horse
+  visit 58: node 59 (parent 58, depth 4) v5. eater  [score 2]  gold v5=EATER -> CORRECT; board consistent with gold: no
+      board _H__E/_E__A/_L__T/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 59, depth 4] candidates: NONE
+      (board already contains a wrong letter)
+  << BACKTRACK: back to node 58 (depth 3), next candidate
+  visit 59: node 60 (parent 58, depth 4) v3. iblis  [score 1]  gold v3=EBLIS -> wrong; board consistent with gold: no
+      board _HI__/_EB__/_LL__/SLIDE/HOSER
+      evals: h1=unknown, h2=unknown, h3=unknown, h4=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 60, depth 4] candidates: NONE
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): h2. eleph, v4. decks, v4. deuce, v4. debit, v3. luser
+  << BACKTRACK: back to node 56 (depth 2), next candidate
+  visit 60: node 61 (parent 56, depth 3) v4. sieve  [score 5]  gold v4=SIEVE -> CORRECT; board consistent with gold: yes
+      board _H_S_/_E_I_/_L_E_/_L_V_/HOSER
+      eval h1 "To choose: _ h _ s _" -> unknown (gold CHESE)
+           output: The letter constraint is: 5 letters, letter 2 is h, letter 4 is s. ### Possible words: We are looking for a 5-
+      eval h2 "A coin: _ e _ i _" -> impossible (gold REBIA)   <- EVALUATOR ERROR: letters fit the gold word but rated impossible
+           output: The letter constraint is: 5 letters, letter 2 is e, letter 3 is i. **Possible word: "dime"** - d i m e — but t
+      eval h3 "A European owl: _ l _ e _" -> unknown (gold ULLET)
+           output: The letter constraint is: 5 letters, letter 2 is l, letter 4 is e, and the fifth letter is unspecified. Some p
+      eval h4 "To slide; to skulk: _ l _ v _" -> unknown (gold SLIVE)
+           output: The letter constraint is: 5 letters, letter 2 is l, letter 4 is v, and the 5th letter is not specified. ### St
+      eval h5 "One who uses a hose; a good guy: h o s e r" -> unknown (gold HOSER)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is o, letter 3 is s, letter 4 is e, letter 5 is r
+      eval v2 "A greeting: h e l l o" -> unknown (gold HELLO)
+           output: The letter constraint is: 5 letters, letter 1 is h, letter 2 is e, letter 3 is l, letter 4 is l, letter 5 is o
+      eval v4 "To sift: s i e v e" -> unknown (gold SIEVE)
+           output: The letter constraint is: 5 letters, letter 1 is s, letter 2 is i, letter 3 is e, letter 4 is v, letter 5 is e
+      -> PRUNED (impossible: h2); WRONG PRUNE: the new word is the gold word and the board is consistent with gold
+      skipped (conflict / step limit): v1. horse, h1. horse, h3. eagle, h1. honor, h3. eagle
+  << BACKTRACK: back to node 0 (depth 0), next candidate
+  visit 61: node 62 (parent 0, depth 1) v3. iblis  [score 4]  gold v3=EBLIS -> wrong; board consistent with gold: no
+      board __I__/__B__/__L__/__I__/__S__
+      eval v3 "The Islamic name for Satan: i b l i s" -> unknown (gold EBLIS)
+      -> kept, expand   <- wrong word kept although a correct candidate was proposed (evaluator did not prune)
+  [propose @ node 62, depth 1] candidates: NONE
+      (board already contains a wrong letter)
+  SUMMARY game 25: correct word pruned 1, wrong word kept 4, generator misses 2 / 5, false 'impossible' 1, missed wrong letters 0; labels impossible 21, unknown 506 -> bottleneck (auto): evaluator
+
+--- game 70 (gold GUANG/UNLAW/ABASE/RINSE/ATTAP) ---
+visited 12, backtracks 6, pruned 1, stop: exhausted; output HINDI/_____/LOWER/RINSE/_____ -> letter 20% word 10%; oracle word 10%
+  [propose @ node 0, depth 0] candidates: h1. hindi (8), h3. lower (8), v4. whelk (6), v1. ceiba (4), h4. rinse (3), v3. hound (2), ... (8 total)
+      correct candidates proposed: h4. rinse, v2. unbit
+  visit 0: node 1 (parent 0, depth 1) h1. hindi  [score 8]  gold h1=GUANG -> wrong; board consistent with gold: no
+      board HINDI/_____/_____/_____/_____
+      eval h1 "A language: h i n d i" -> unknown (gold GUANG)
+      -> kept, expand   <- wrong word kept although a correct candidate was proposed (evaluator did not prune)
+  [propose @ node 1, depth 1] candidates: h3. lower (6), v2. unbit (3.4), v1. cocoa (2), v4. whelk (2), v4. dogwh (1.2), v3. tiger (1), ... (7 total)
+      (board already contains a wrong letter)
+  visit 1: node 2 (parent 1, depth 2) h3. lower  [score 6]  gold h3=ABASE -> wrong; board consistent with gold: no
+      board HINDI/_____/LOWER/_____/_____
+      evals: h1=unknown, h3=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 2, depth 2] candidates: v1. cocoa (4), v2. unbit (3.4), v3. vigil (1), v4. whelk (1), v1. balsa (1), v3. bulge (0.2)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v1. cocoa, v2. unbit, v3. vigil, v4. whelk, v1. balsa, v3. bulge, v2. unbit, v1. cocoa, v4. whelk
+  << BACKTRACK: back to node 1 (depth 1), next candidate
+  visit 2: node 3 (parent 1, depth 2) v4. dogwh  [score 1.2]  gold v4=NASSA -> wrong; board consistent with gold: no
+      board HINDI/___O_/___G_/___W_/___H_
+      evals: h1=unknown, v4=unknown
+      -> kept, expand
+  [propose @ node 3, depth 2] candidates: h3. lower (7), v1. cocoa (3), v3. staff (1), v3. hound (1), v1. campa (0.2), v2. unbit (0.2), ... (7 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): h3. lower, v1. cocoa, v3. staff, v3. hound, v1. campa, v2. unbit, v3. stout, v3. tiger
+  << BACKTRACK: back to node 1 (depth 1), next candidate
+  visit 3: node 4 (parent 1, depth 2) v4. dogel  [score 0.2]  gold v4=NASSA -> wrong; board consistent with gold: no
+      board HINDI/___O_/___G_/___E_/___L_
+      evals: h1=unknown, v4=unknown
+      -> kept, expand
+  [propose @ node 4, depth 2] candidates: h3. lower (5), v3. hound (2), v1. cocoa (1), v3. bruin (1), v2. unbit (1), v1. cedro (1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): h3. lower, v3. hound, v1. cocoa, v3. bruin, v2. unbit, v1. cedro
+  << BACKTRACK: back to node 0 (depth 0), next candidate
+  visit 4: node 5 (parent 0, depth 1) h3. lower  [score 8]  gold h3=ABASE -> wrong; board consistent with gold: no
+      board _____/_____/LOWER/_____/_____
+      eval h3 "To lower; to reduce: l o w e r" -> unknown (gold ABASE)
+      -> kept, expand   <- wrong word kept although a correct candidate was proposed (evaluator did not prune)
+  [propose @ node 5, depth 1] candidates: h1. hindi (8), v2. unbit (2.8), v3. wolfs (1.6), h4. rinse (1), v3. bruin (1), v4. velum (1), ... (9 total)
+      (board already contains a wrong letter)
+  visit 5: node 6 (parent 5, depth 2) h1. hindi  [score 8]  gold h1=GUANG -> wrong; board consistent with gold: no
+      board HINDI/_____/LOWER/_____/_____
+      evals: h1=unknown, h3=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 6, depth 2] candidates: v1. cocoa (4), v2. unbit (3.4), v3. vigil (1), v4. whelk (1), v1. balsa (1), v3. bulge (0.2)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v1. cocoa, v2. unbit, v3. vigil, v4. whelk, v1. balsa, v3. bulge, v2. unbit, v3. wolfs
+  << BACKTRACK: back to node 5 (depth 1), next candidate
+  visit 6: node 7 (parent 5, depth 2) h4. rinse  [score 1]  gold h4=RINSE -> CORRECT; board consistent with gold: no
+      board _____/_____/LOWER/RINSE/_____
+      evals: h3=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 7, depth 2] candidates: h1. hindi (7), v2. unbit (5), v1. cocoa (4), v3. bulge (2), v4. nippe (1), v3. hound (1), ... (14 total)
+      (board already contains a wrong letter)
+  visit 7: node 8 (parent 7, depth 3) h1. hindi  [score 7]  gold h1=GUANG -> wrong; board consistent with gold: no
+      board HINDI/_____/LOWER/RINSE/_____
+      evals: h1=unknown, h3=unknown, h4=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 8, depth 3] candidates: v1. cocoa (5), v2. unbit (3), v3. bulge (2), v1. sabal (1), v4. dorid (1), v4. dwell (1), ... (7 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v1. cocoa, v2. unbit, v3. bulge, v1. sabal, v4. dorid, v4. dwell, v3. saber, v2. unbit, v1. cocoa, v3. bulge, v4. nippe, v3. hound, v4. murex, v1. copal, v3. wolfs, v4. curls, v1. ceiba, v4. whelk, v3. white, v4. humus, v3. bruin, v4. velum, v1. caper
+  << BACKTRACK: back to node 5 (depth 1), next candidate
+  visit 8: node 9 (parent 5, depth 2) h5. lapal  [score 0.2]  gold h5=ATTAP -> wrong; board consistent with gold: no
+      board _____/_____/LOWER/_____/LAPAL
+      evals: h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 9, depth 2] candidates: h1. hindi (8), v2. unbit (4), v1. cocoa (3), v3. lapal (2), v1. cedro (1), v3. brown (1), ... (13 total)
+      (board already contains a wrong letter)
+  visit 9: node 10 (parent 9, depth 3) h1. hindi  [score 8]  gold h1=GUANG -> wrong; board consistent with gold: no
+      board HINDI/_____/LOWER/_____/LAPAL
+      evals: h1=unknown, h3=unknown, h5=unknown, v1=unknown, v2=unknown, v3=unknown, v4=unknown, v5=unknown
+      -> kept, expand
+  [propose @ node 10, depth 3] candidates: v2. unbit (2), v1. cocoa (2), v1. balsa (1), v4. humba (1), v4. whelk (1), v4. melan (0.4), ... (10 total)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): v2. unbit, v1. cocoa, v1. balsa, v4. humba, v4. whelk, v4. melan, v3. bulge, v3. stout, v4. coton, v1. palmy, v2. unbit, v1. cocoa, v3. lapal, v1. cedro, v3. brown, v3. hound, v4. molle, v1. butia, v4. melan, v3. tiger, v4. humps, v4. eared, v1. cocoa
+  << BACKTRACK: back to node 0 (depth 0), next candidate
+  visit 10: node 11 (parent 0, depth 1) v4. whelk  [score 6]  gold v4=NASSA -> wrong; board consistent with gold: no
+      board ___W_/___H_/___E_/___L_/___K_
+      eval v4 "A dog whelk or its shell: w h e l k" -> unknown (gold NASSA)
+      -> kept, expand   <- wrong word kept although a correct candidate was proposed (evaluator did not prune)
+  [propose @ node 11, depth 1] candidates: h1. whelk (1), v3. tiger (1)
+      (board already contains a wrong letter)
+      skipped (conflict / step limit): h1. whelk
+  visit 11: node 12 (parent 11, depth 2) v3. tiger  [score 1]  gold v3=ALANT -> wrong; board consistent with gold: no
+      board __TW_/__IH_/__GE_/__EL_/__RK_
+      eval h1 "A language: _ _ t w _" -> unknown (gold GUANG)
+      eval h2 "To impose a fine upon: _ _ i h _" -> unknown (gold UNLAW)
+      eval h3 "To lower; to reduce: _ _ g e _" -> unknown (gold ABASE)
+      eval h4 "To clean; to wash quickly with water: _ _ e l _" -> unknown (gold RINSE)
+      eval h5 "Atap, the nipa palm: _ _ r k _" -> impossible (gold ATTAP)
+           output: The letter constraint is: 5 letters, letter 3 is r, letter 4 is k. **Possible answer:** **nipa** — but that's 
+      eval v3 "A heraldic mastiff: t i g e r" -> unknown (gold ALANT)
+      eval v4 "A dog whelk or its shell: w h e l k" -> unknown (gold NASSA)
+      -> PRUNED (impossible: h5); pruning correct: the new word is wrong
+  SUMMARY game 70: correct word pruned 0, wrong word kept 3, generator misses 0 / 1, false 'impossible' 0, missed wrong letters 0; labels impossible 1, unknown 57 -> bottleneck (auto): evaluator

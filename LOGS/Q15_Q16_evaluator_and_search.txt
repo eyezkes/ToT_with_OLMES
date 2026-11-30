@@ -1,0 +1,51 @@
+Q15/Q16 - evaluator quality and search statistics (ToT runs, TEST set, seed 1234).
+
+A) Evaluator outputs that hit max_new_tokens ('cut'), per sample, real calls only (no cache hits).
+   no label = none of the label words is in the output -> 'unknown' (Game24: value 0; Crosswords: never prunes).
+   A cut output can still have a label if the label came first. This table does not show what label a
+   cut output would have given with a higher limit.
+
+  olmo crosswords_tot_dfs          value       limit 128: n= 1247  cut  82.9%  no label  81.6% (cut: 862/1034, ended normally: 156/213)
+  olmo crosswords_tot_nobacktrack  value       limit 128: n=  166  cut  78.9%  no label  83.7% (cut: 114/131, ended normally: 25/35)
+  olmo game24_tot_b1               value       limit 128: n= 1509  cut  71.9%  no label   7.9% (cut: 103/1085, ended normally: 16/424)
+  olmo game24_tot_b3               value       limit 128: n= 2190  cut  71.6%  no label   7.5% (cut: 149/1569, ended normally: 15/621)
+  olmo game24_tot_b5               value       limit 128: n= 2709  cut  71.1%  no label   7.5% (cut: 180/1927, ended normally: 24/782)
+  olmo game24_tot_b5               value_last  limit  64: n=    6  cut  33.3%  no label   0.0% (cut: 0/2, ended normally: 0/4)
+  qwen crosswords_tot_dfs          value       limit 128: n= 1931  cut  93.9%  no label  96.5% (cut: 1781/1813, ended normally: 82/118)
+  qwen crosswords_tot_nobacktrack  value       limit 128: n=  195  cut  90.8%  no label  97.9% (cut: 176/177, ended normally: 15/18)
+  qwen game24_tot_b1               value       limit 128: n= 4347  cut  52.5%  no label  48.7% (cut: 2116/2283, ended normally: 1/2064)
+  qwen game24_tot_b1               value_last  limit  64: n=   54  cut 100.0%  no label   0.0% (cut: 0/54, ended normally: 0/0)
+  qwen game24_tot_b3               value       limit 128: n= 7473  cut  51.6%  no label  47.4% (cut: 3539/3858, ended normally: 3/3615)
+  qwen game24_tot_b3               value_last  limit  64: n=  108  cut 100.0%  no label   0.0% (cut: 0/108, ended normally: 0/0)
+  qwen game24_tot_b5               value       limit 128: n= 9816  cut  51.4%  no label  47.6% (cut: 4668/5050, ended normally: 3/4766)
+  qwen game24_tot_b5               value_last  limit  64: n=  150  cut 100.0%  no label   0.0% (cut: 0/150, ended normally: 0/0)
+
+B) Game24 b=5: value of a state compared with brute force on the state's own 'left' numbers (at most 4).
+   reachable = 24 can be reached. Also: pair ranking = P(random reachable state has a higher value than a
+   random unreachable state), ties count 1/2. 50% = no information.
+
+  OLMo-2-0425-1B-Instruct (not parsable: 11)
+    reachable    n=  679: at least one 'sure' 45.4%, all 3 'impossible' 44.3%, all 3 without label 0.4%
+    unreachable  n= 4399: at least one 'sure' 49.4%, all 3 'impossible' 33.4%, all 3 without label 0.3%
+    pair ranking: 49.7%
+  Qwen3-1.7B (not parsable: 0)
+    reachable    n= 1958: at least one 'sure' 68.1%, all 3 'impossible' 1.0%, all 3 without label 15.6%
+    unreachable  n= 7565: at least one 'sure' 5.7%, all 3 'impossible' 29.1%, all 3 without label 23.3%
+    pair ranking: 79.9%
+
+C) Game24 b=5 funnel: number of puzzles (of 100) that still have a correct partial solution.
+   Correct = all steps so far are valid for the REAL puzzle numbers and 24 can still be reached.
+   generated = among the children proposed from the kept states; kept = after the evaluator picks the best b.
+   A drop from kept (level i-1) to generated (level i) is a generator loss; generated -> kept is a selection loss.
+
+  OLMo-2-0425-1B-Instruct: level 1: generated 7, kept 6; level 2: generated 0, kept 0; level 3: generated 0, kept 0; correct submitted answers 0
+  Qwen3-1.7B: level 1: generated 45, kept 38; level 2: generated 10, kept 10; level 3: generated 8, kept 8; correct submitted answers 4
+
+D) Crosswords: pruning and visits that did not change the board.
+   no-change visit = the 'new' state has the same board as its parent (a word already on the board was
+   proposed again); these visits still use the 100-state budget and one depth step.
+
+  OLMo-2-0425-1B-Instruct  dfs          visits   964, pruned   75 (7.8%), no-change visits  448 (46.5%)
+  OLMo-2-0425-1B-Instruct  nobacktrack  visits    82, pruned    3 (3.7%), no-change visits   32 (39.0%)
+  Qwen3-1.7B               dfs          visits  1334, pruned  114 (8.5%), no-change visits  432 (32.4%)
+  Qwen3-1.7B               nobacktrack  visits    56, pruned    3 (5.4%), no-change visits    0 (0.0%)

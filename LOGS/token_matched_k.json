@@ -1,0 +1,10 @@
+{
+  "olmo": {
+    "game24": 18,
+    "mini_crosswords": 56
+  },
+  "qwen": {
+    "game24": 57,
+    "mini_crosswords": 92
+  }
+}
